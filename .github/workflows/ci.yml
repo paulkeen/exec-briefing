@@ -16,7 +16,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # The same harness the agent runs locally: typecheck, then tests.
+      # The same harness the agent runs locally: lint, types, then tests.
       - run: npm run check
       # The UI has to build, not just typecheck.
       - run: npm run build
