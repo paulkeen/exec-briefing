@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Culture Amp",
+    "query": "\"Culture Amp\"",
+    "region": "AU",
+    "freshness": "30d"
+  },
+  {
+    "title": "Lattice",
+    "query": "\"Lattice\" HR software",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "15Five",
+    "query": "\"15Five\"",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Leapsome",
+    "query": "\"Leapsome\"",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Betterworks",
+    "query": "\"Betterworks\"",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Perceptyx",
+    "query": "\"Perceptyx\"",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Workday \u00b7 Peakon",
+    "query": "Workday Peakon employee voice",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Qualtrics \u00b7 EmployeeXM",
+    "query": "Qualtrics employee experience",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "HR software M&A",
+    "query": "\"HR software\" acquisition",
+    "region": "US",
+    "freshness": "30d"
+  },
+  {
+    "title": "Performance & engagement tech",
+    "query": "\"performance management\" AI software",
+    "region": "US",
+    "freshness": "7d"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "name": "exec-briefing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Executive Briefing \u2014 Culture Amp's exec news reader with a Claude-powered briefing pane.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulkeen/exec-briefing.git"
+  },
+  "homepage": "https://github.com/paulkeen/exec-briefing#readme",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c magenta,cyan -k \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:web": "npm run dev --workspace web",
+    "build": "npm run build --workspace web",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace web",
+    "test": "npm run test --workspace server",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "clean": "rm -rf data web/dist",
+    "lint": "oxlint server/src server/tests web/src --deny-warnings"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "oxlint": "^1.80.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

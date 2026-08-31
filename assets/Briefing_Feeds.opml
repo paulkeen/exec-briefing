@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Executive Briefing — the sources the briefing pane reads.
+  Grouped by category; the group title becomes the category in the sidebar.
+  Edit freely: this file only seeds an empty database. Once the app has run,
+  manage sources in the app (the gear icon) or delete data/briefing.db to re-seed.
+-->
+<opml version="1.0">
+<head>
+  <title>Executive Briefing — Culture Amp</title>
+</head>
+<body>
+  <outline text="HR Tech" title="HR Tech">
+    <outline title="Josh Bersin" type="rss" xmlUrl="https://joshbersin.com/feed/" htmlUrl="https://joshbersin.com" />
+    <outline title="HR Dive" type="rss" xmlUrl="https://www.hrdive.com/feeds/news/" htmlUrl="https://www.hrdive.com" />
+    <outline title="HR Executive" type="rss" xmlUrl="https://hrexecutive.com/feed/" htmlUrl="https://hrexecutive.com" />
+    <outline title="TLNT" type="rss" xmlUrl="https://www.tlnt.com/feed/" htmlUrl="https://www.tlnt.com" />
+    <outline title="ERE Recruiting Intelligence" type="rss" xmlUrl="https://www.ere.net/feed/" htmlUrl="https://www.ere.net" />
+    <outline title="Personnel Today" type="rss" xmlUrl="https://www.personneltoday.com/feed/" htmlUrl="https://www.personneltoday.com" />
+    <outline title="HR Grapevine" type="rss" xmlUrl="https://www.hrgrapevine.com/rss" htmlUrl="https://www.hrgrapevine.com" />
+    <outline title="HRD Australia" type="rss" xmlUrl="https://www.hcamag.com/au/rss" htmlUrl="https://www.hcamag.com/au" />
+    <outline title="People Managing People" type="rss" xmlUrl="https://peoplemanagingpeople.com/feed/" htmlUrl="https://peoplemanagingpeople.com" />
+  </outline>
+
+  <outline text="AI" title="AI">
+    <outline title="Anthropic News" type="rss" xmlUrl="https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml" htmlUrl="https://www.anthropic.com/news" />
+    <outline title="Anthropic Research" type="rss" xmlUrl="https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml" htmlUrl="https://www.anthropic.com/research" />
+    <outline title="OpenAI News" type="rss" xmlUrl="https://openai.com/news/rss.xml" htmlUrl="https://openai.com/news" />
+    <outline title="Google DeepMind" type="rss" xmlUrl="https://deepmind.google/blog/rss.xml" htmlUrl="https://deepmind.google/discover/blog" />
+    <outline title="MIT News · AI" type="rss" xmlUrl="https://news.mit.edu/rss/topic/artificial-intelligence2" htmlUrl="https://news.mit.edu/topic/artificial-intelligence2" />
+    <outline title="TechCrunch · AI" type="rss" xmlUrl="https://techcrunch.com/category/artificial-intelligence/feed/" htmlUrl="https://techcrunch.com/category/artificial-intelligence/" />
+    <outline title="Simon Willison" type="rss" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net" />
+    <outline title="Import AI" type="rss" xmlUrl="https://importai.substack.com/feed" htmlUrl="https://importai.substack.com" />
+    <outline title="O'Reilly Radar · AI &amp; ML" type="rss" xmlUrl="https://www.oreilly.com/radar/topics/ai-ml/feed/" htmlUrl="https://www.oreilly.com/radar/" />
+  </outline>
+
+  <outline text="Future of Work" title="Future of Work">
+    <outline title="MIT Sloan Management Review" type="rss" xmlUrl="https://sloanreview.mit.edu/feed/" htmlUrl="https://sloanreview.mit.edu" />
+    <outline title="Charter" type="rss" xmlUrl="https://www.charterworks.com/feed/" htmlUrl="https://www.charterworks.com" />
+    <outline title="McKinsey Insights" type="rss" xmlUrl="https://www.mckinsey.com/insights/rss" htmlUrl="https://www.mckinsey.com/featured-insights" />
+    <outline title="Benedict Evans" type="rss" xmlUrl="https://www.ben-evans.com/benedictevans?format=rss" htmlUrl="https://www.ben-evans.com/benedictevans" />
+  </outline>
+
+  <outline text="Market" title="Market">
+    <outline title="SaaStr" type="rss" xmlUrl="https://www.saastr.com/feed/" htmlUrl="https://www.saastr.com" />
+    <outline title="Tomasz Tunguz" type="rss" xmlUrl="https://tomtunguz.com/index.xml" htmlUrl="https://tomtunguz.com" />
+    <outline title="SmartCompany (AU)" type="rss" xmlUrl="https://www.smartcompany.com.au/feed/" htmlUrl="https://www.smartcompany.com.au" />
+    <outline title="iTnews (AU)" type="rss" xmlUrl="https://www.itnews.com.au/rss/rss.ashx" htmlUrl="https://www.itnews.com.au" />
+  </outline>
+</body>
+</opml>
