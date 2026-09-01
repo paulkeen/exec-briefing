@@ -73,17 +73,39 @@ so that Sections 2 and 3 start on identical, working code.
 | Load a specific file into context | `@server/src/briefing.ts` |
 | Summarise away what is stale | `/compact` |
 | Start clean | `/clear` |
-| Plan before acting | `Shift+Tab` cycles the mode, or `/plan` |
-| Change what it may do unasked | `Shift+Tab` cycles the permission mode |
+| **Plan before it touches anything** | **`Shift+Tab` to plan mode, or `/plan "…"`** |
+| Change what it may do unasked | `Shift+Tab` cycles the permission mode, or `/permissions` |
 | Rewind a turn | `Esc Esc` (only from an empty prompt) |
 | Run your own saved workflow | `/add-feature "…"` |
-| Review your own diff | `/security-review` |
+| Review your own diff | `/code-review`, and `/security-review` |
+| Connect or sign in to a system | `/mcp` |
 | Manage hooks | `/hooks` |
+| A second agent in its own worktree | `claude -w <name>` |
 | Run one-shot, no conversation | `claude -p "…"` |
 
 Two things that catch people: `Shift+Tab` **cycles**, so it often takes two
 presses to land where you want; and `Esc Esc` only rewinds when the prompt is
 empty.
+
+### Plan mode is the fifth move
+
+The four moves above manage what the agent *knows*. Plan mode manages what it is
+*allowed to do next*: it reads, thinks and comes back with a plan, and touches
+nothing until you approve. `Shift+Tab` until the prompt says plan, or `/plan`
+with the task.
+
+Reach for it whenever the work has a decision in it — a schema change, a
+trade-off between cost and quality, anything you would want a colleague to check
+before starting. You are not reading the plan for its mechanics. You are reading
+it for two things:
+
+- did it understand the actual goal, or a plausible lookalike?
+- what did it assume that you never said?
+
+A tidy plan aimed at slightly the wrong problem is the dangerous one, and it is
+free to fix at this stage. You will use plan mode deliberately in Section 2,
+Block D — the one place today where the agent must hand you a decision instead
+of quietly making it.
 
 ---
 
@@ -184,10 +206,10 @@ Section 2 starts here, on working code, for everybody.
 
 ## Section 2 · Vibe Engineering — 60 minutes, 38 of them in the lab
 
-Four blocks, in `~/exec-briefing-course`. The tag you just checked out has the
+Five blocks, in `~/exec-briefing-course`. The tag you just checked out has the
 app but none of the discipline. You are adding the discipline.
 
-### Block A — write the contract (9 min)
+### Block A — write the contract (8 min)
 
 > **PROMPT**
 >
@@ -216,11 +238,12 @@ just told it.
 If it answers from the contract, the contract is real. If it goes hunting
 through files, your contract is too vague to be worth reading.
 
-### Block B — codify the workflow (7 min)
+### Block B — codify the workflow, as a skill (8 min)
 
 > **PROMPT**
 >
-> Turn my add-a-feature recipe into a reusable `/add-feature` command. The body:
+> Turn my add-a-feature recipe into a **skill** at
+> `.claude/skills/add-feature/SKILL.md`, so `/add-feature` runs it. The body:
 >
 > 1. Explore the files this feature touches; report what you found in three lines.
 > 2. Plan it briefly, and surface any real decision instead of deciding it silently.
@@ -228,12 +251,62 @@ through files, your contract is too vague to be worth reading.
 > 4. Prove it works by running the checks and exercising the actual path.
 > 5. Summarise with `git diff --stat`: what you verified, what you left out.
 >
-> The feature description arrives as an argument. Put it in `.claude/commands/`,
-> or as a skill in `.claude/skills/add-feature/SKILL.md` if that is now the
-> recommended home — tell me which mechanism the version I'm running prefers,
-> and why.
+> The feature description arrives as `$ARGUMENTS`. In the frontmatter set a
+> `description`, an `argument-hint`, and `disable-model-invocation: true` — I
+> decide when a feature run starts, not you. Then tell me in three lines what a
+> skill gives me that a file in `.claude/commands/` would not.
 
-### Block C — grow the app with your own command (14 min)
+Restart Claude Code once, then use `/add-feature` in Block C.
+
+You only need that restart because `.claude/skills/` did not exist when this
+session started. From then on Claude Code watches the directory and picks up
+edits to a skill live — worth knowing, because it means iterating on a skill is
+free. Sub-agent files in `.claude/agents/` are *not* watched, so those do need a
+restart, which is why Section 3 asks for one too.
+
+If a skill's frontmatter is malformed, `/name` still works but Claude gets no
+description to match on, so it will never reach for it unasked. `claude plugin
+validate .claude/skills` finds that in a second.
+
+**Commands and skills are the same mechanism now.** `.claude/commands/deploy.md`
+and `.claude/skills/deploy/SKILL.md` both give you `/deploy`. Skills add three
+things worth having:
+
+| | A command | A skill |
+|---|---|---|
+| Invoked by you | `/add-feature` | `/add-feature` |
+| Invoked by Claude when relevant | no | yes, unless you turn it off |
+| Its own folder for scripts, templates, reference files | no | yes |
+| Frontmatter that decides who may invoke it | no | yes |
+
+That third row is the one that changes how you use them. A skill is not only a
+saved prompt you type; it is a capability the agent can reach for on its own. So
+the two kinds are used for different jobs:
+
+- **You invoke it** — a workflow with consequences. `/add-feature`, `/deploy`,
+  `/commit`. Set `disable-model-invocation: true` so Claude never decides on its
+  own that your code looks ready to ship.
+- **Claude invokes it** — standing knowledge that is not an action. Set
+  `user-invocable: false` and it never clutters the `/` menu, and `paths:` so it
+  loads only when the relevant files are in play.
+
+The second kind is the one people miss, so build one:
+
+> **PROMPT · the kind Claude reaches for**
+>
+> Now a second skill, `briefing-conventions`, for the rules that apply whenever
+> anyone changes what the model sees: a test comes with every prompt change, an
+> empty view must never become a briefing from memory, the cap is a cost
+> decision, and anything volatile stays after the cache breakpoint. Make it
+> `user-invocable: false` and scope it with `paths:` to the briefing files, so it
+> loads itself when they are touched and never appears in my `/` menu. Then show
+> me the difference between this skill's frontmatter and `/add-feature`'s, and
+> say why each is right for its job.
+
+You already use skills without noticing: `/code-review` and `/security-review`
+are exactly this, shipped with the tool.
+
+### Block C — grow the app with your own skill (12 min)
 
 > **PROMPT**
 >
@@ -247,7 +320,7 @@ through files, your contract is too vague to be worth reading.
 
 Add the competitor or topic you brought with you as a second alert.
 
-### Block D — the judgement call (8 min)
+### Block D — the judgement call (6 min)
 
 Plan mode on first: `Shift+Tab` until it says plan.
 
@@ -274,21 +347,65 @@ is about, arriving early and in your own lab.
 > that does not change between my follow-up questions so a second question about
 > the same view is cheap. Show me the token counts before and after.
 
-### If you are flying
+### Block E — reach real data with MCP (4 min)
+
+Everything so far kept the agent inside this repo. **MCP (Model Context
+Protocol)** is the standard connector that lets it read and act on a real system
+— an issue tracker, a wiki, a warehouse, a calendar, your own product — through
+one interface instead of a bespoke integration each.
+
+Four reasons this matters more to you than any other move today:
+
+1. **It is the difference between a demo and a briefing.** Right now the app
+   reasons over public feeds. The version worth having also knows what your teams
+   shipped this week and what customers are saying. That is not a model upgrade;
+   it is a connector.
+2. **The agent can act, not just read.** A briefing that files the follow-up, or
+   posts itself to the leadership channel, is a different product from one that
+   prints text.
+3. **It is one standard, not fifteen integrations.** Every connected system uses
+   the same protocol, so the cost of adding the fifth is much lower than the
+   first. That is a procurement and platform question as much as an engineering
+   one.
+4. **It is the shortest path to your own data being AI-legible.** Whether your
+   systems expose an MCP server is quietly becoming a real constraint on what
+   your teams can build.
 
 ```bash
-git worktree add ../exec-briefing-alt -b alt      # a second agent, its own folder
+claude mcp list                                  # what is connected here
+claude mcp add --transport http <name> <url>     # add one
+claude mcp add --scope project <name> <url>      # writes .mcp.json, shared via git
 ```
 
-Give both agents the same feature. Then `git diff main alt --stat` and decide
-which one you would merge, and why. Or connect one MCP server you already use
-and have the agent reach past your files.
+Then `/mcp` inside a session to check status and sign in. Connect one server you
+already have access to — Confluence, Jira, GitHub, Google Drive, your own — and
+then:
+
+> **PROMPT**
+>
+> You now have access to <the system you connected>. Take the briefing you just
+> generated and enrich it: for each item, say whether anything in <that system>
+> already relates to it — a ticket, a page, a customer conversation — and cite
+> what you found. If nothing does, say so rather than reaching.
+
+**Two things to hold onto, because they are yours to decide, not the tool's.**
+A server you connect is a door you opened: it reads what it is pointed at, and a
+server that fetches outside content can carry a prompt injection back to your
+agent. And every connected server spends context on its tool definitions before
+you type a word — enable what the task needs, not everything you own.
+
+### If you are flying
+
+Connect a second server and ask the briefing to reconcile the two: where does
+what your teams are doing disagree with what the market is saying? That question
+is the actual product.
 
 ---
 
-## Section 3 · Agentic Engineering — 65 minutes, 42 of them in the lab
+## Section 3 · Agentic Engineering — 70 minutes, 42 of them in the lab
 
-Four blocks. You orchestrate; you do not type the implementation.
+Four blocks, and a fifth if you are quick. You orchestrate; you do not type
+the implementation.
 
 Behind, or your Section 2 work is in a mess? `git checkout course/section-3`
 and start clean. Using the net is expected.
@@ -352,6 +469,10 @@ asked was wrong.
 > app, then reports green or exactly why not, and never fixes anything. Narrow
 > briefs, minimum tools.
 
+Restart Claude Code before Block C. Unlike skills, `.claude/agents/` is not
+watched for changes, so your three sub-agents do not exist until the session
+reloads.
+
 ### Block C — run the agent team (14 min)
 
 > **PROMPT**
@@ -402,7 +523,54 @@ Then, in the shell:
 git add -A && git commit -m "chore: harness, sub-agents, hooks, CI"
 ```
 
-### If you are flying
+### Block E — more than one agent at once (if the room is ahead)
+
+The harness is what makes this safe, which is why it is here and not in Section 2.
+One agent you can watch. Three agents you cannot — so each one needs its own
+copy of the repo, and each one has to come back green.
+
+Claude Code creates the worktree for you. You do not need to set one up by hand:
+
+```bash
+claude -w alerts-ui          # new git worktree + branch, its own agent, this terminal
+claude -w brief-window --bg  # same, but in the background; prints a session id
+claude agents                # what is running, and where
+claude attach <id>           # open a background session here
+claude logs <id>             # what it has been doing
+claude rm <id>               # delete the session, and its worktree when that is safe
+```
+
+`claude -w <name>` is the whole move: a new branch in a new folder, with an agent
+already in it. The old way — `git worktree add ../thing -b thing` and then
+starting an agent inside it — does the same job in three steps instead of one, and
+leaves you to clean up.
+
+> **PROMPT · run it twice, in two worktrees**
+>
+> Implement this feature: the briefing pane should show which sources an answer
+> was built from, and let me click one to open that article. Follow `AGENTS.md`,
+> and finish with `make check` green.
+
+Give the same prompt to both. Then, from the main repo:
+
+```bash
+git diff main alerts-ui --stat
+git diff main brief-window --stat
+```
+
+**"Which would you merge, and why?" is the entire exercise.** The code is
+incidental. What you are practising is the thing your week actually looks like:
+several agents producing plausible work in parallel, and a human deciding which
+of it is real. Run the reviewer sub-agent over both diffs before you choose — it
+is faster than reading them, and it is more honest than either agent about its
+own work.
+
+The trap: three agents that each pass `make check` can still contradict each
+other. The harness proves each diff is internally sound, not that the three
+belong in the same repo. That judgement is still yours, and it does not scale by
+adding agents.
+
+### If you are flying further
 
 The eval. This is the one that changes how you think about shipping anything
 built on a model.
@@ -427,18 +595,19 @@ Five per section. Read them once now; you will recognise them when you need them
 **Section 1 · flying the loop.** Resist the keyboard. Prompt by outcome. Review
 the plan, not the steps. Recover by reporting symptoms. Commit small.
 
-And four ideas the slides spend real time on, because they are what stop you
+And five ideas the slides spend real time on, because they are what stop you
 treating the model as magic: the prompt is one box with two voices in it; the
 system prompt is a stack somebody assembled; the agent is a context window plus
-tools plus a loop plus permissions; and every context problem is one of four
-moves — see, load, trim, reset.
+tools plus a loop plus permissions; every context problem is one of four moves —
+see, load, trim, reset; and plan mode is the fifth, for what it does next.
 
-**Section 2 · making it repeatable.** Write it down once. Save your best
-prompts. Keep a clean desk. Get a second opinion. Make the agent surface
+**Section 2 · making it repeatable.** Write it down once. Save your best prompts
+as skills. Keep a clean desk. Reach real data on purpose. Make the agent surface
 decisions.
 
 **Section 3 · engineering the trust.** Harness first. Fail it once. Narrow the
-agents. Orchestrate, don't type. Enforce it in the tool.
+agents. Orchestrate, don't type. Enforce it in the tool. And once it is all
+true, run more than one agent — never before.
 
 ---
 
@@ -475,6 +644,10 @@ a named owner. Start where the diffs already make someone nervous.
 ## Worth bookmarking
 
 - Claude Code docs — [code.claude.com/docs](https://code.claude.com/docs)
+- Skills — [code.claude.com/docs/en/skills](https://code.claude.com/docs/en/skills)
+- MCP — [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp)
 - Hooks reference — [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
 - Sub-agents — [code.claude.com/docs/en/sub-agents](https://code.claude.com/docs/en/sub-agents)
+- The Agent Skills standard, which is not Claude-specific — [agentskills.io](https://agentskills.io)
 - The finished app, decisions and hard rules — [`AGENTS.md`](../AGENTS.md)
+- The two worked skills — [`.claude/skills/`](../.claude/skills)

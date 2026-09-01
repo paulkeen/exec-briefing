@@ -90,6 +90,23 @@ web (React) ── fetch /api/* ──▶ Express router ──▶ feeds.ts  (fe
   cheap. Anything volatile must stay *after* the cached block.
 - **The API key never reaches the browser.** Every model call goes through the server.
 
+### Reaching outside the repo
+
+The briefing is only as good as what the agent can see. Feeds and alerts cover the
+outside world; **MCP** covers yours — an issue tracker, a wiki, a warehouse, your own
+calendar — through one connector instead of a bespoke integration each:
+
+```bash
+claude mcp add --transport http <name> <url>   # then /mcp in a session to sign in
+claude mcp add --scope project ...             # writes .mcp.json, shared with the team
+claude mcp list
+```
+
+Two things to hold onto. A server you connect is a door you opened: it can read what it
+is pointed at, and a server that fetches external content can carry a prompt injection
+back to your agent. And every connected server spends context on its tool definitions
+before you type a word — enable what the task needs, not everything you have.
+
 Full detail, decisions and the hard rules: [`AGENTS.md`](AGENTS.md).
 
 ## Layout
@@ -109,7 +126,7 @@ assets/          the seeded sources (OPML) and alerts (JSON)
 docs/            the course: facilitator guide, student handout, and the slides
 scripts/         build-docx.py — the guides as branded Word files
                  build_deck.py + deck_engine.py — the slides
-.claude/         sub-agents, the /add-feature command, guardrail hooks
+.claude/         skills (/add-feature, briefing-conventions), sub-agents, guardrail hooks
 ```
 
 ## Configuration

@@ -441,12 +441,44 @@ SLIDES: list[dict] = [
             21: "every new job",
             22: (
                 "See, load, trim, reset. ",
-                "Nothing to memorise — but every context problem you hit today is "
-                "one of those four.",
+                "Every context problem today is one of those four — and there is a "
+                "fifth move, next slide.",
             ),
         },
     ),
-    dict(  # 20
+    dict(  # 20 — plan mode
+        src=22,
+        bg="light",
+        text={
+            0: "PLAN MODE · THE FIFTH MOVE",
+            1: "The four moves manage what it knows. This one manages what it does next.",
+            5: "✕",
+            6: "Straight to work",
+            8: [
+                "“Add a time window to the briefing.”",
+                "It starts editing immediately. Four files",
+                "later you find out it changed what every",
+                "briefing sees, everywhere.",
+            ],
+            9: "You approved a direction you never actually saw.",
+            12: "✓",
+            13: "Plan first, then approve",
+            15: [
+                "“Plan it. Don't write anything yet.”",
+                "It reads, thinks, and comes back with a",
+                "plan — which you can redirect while",
+                "changing your mind is still free.",
+            ],
+            16: (
+                "Shift+Tab until the prompt says plan",
+                ", or ",
+                "/plan “the task”",
+                ". Read it for intent, not mechanics: did it "
+                "understand the goal, and what did it assume that you never said?",
+            ),
+        },
+    ),
+    dict(  # 21
         src=24,
         bg="light",
         text={
@@ -463,7 +495,7 @@ SLIDES: list[dict] = [
             14: ("→ TRIM ", "then RESET"),
         },
     ),
-    dict(  # 21
+    dict(  # 22
         src=25,
         bg="light",
         text={
@@ -485,7 +517,7 @@ SLIDES: list[dict] = [
             ],
         },
     ),
-    dict(  # 22
+    dict(  # 23
         src=26,
         bg="light",
         text={
@@ -505,7 +537,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 23
+    dict(  # 24
         src=27,
         bg="light",
         text={
@@ -531,7 +563,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 24
+    dict(  # 25
         src=28,
         bg="light",
         text={
@@ -552,7 +584,7 @@ SLIDES: list[dict] = [
             17: ("Commit small.   ", "Git is your undo. A bad turn is one revert away."),
         },
     ),
-    dict(  # 25
+    dict(  # 26
         src=64,
         bg="light",
         text={
@@ -578,7 +610,7 @@ SLIDES: list[dict] = [
         },
     ),
     # --------------------------------------------- section 2 · vibe engineering
-    dict(  # 26
+    dict(  # 27
         src=29,
         bg="emphasis",
         text={
@@ -592,7 +624,7 @@ SLIDES: list[dict] = [
         },
     ),
     # --------------------------------------------- section 2 · vibe engineering
-    dict(  # 27
+    dict(  # 28
         src=30,
         bg="light",
         corner="white",  # the corner sits on the purple panel here
@@ -609,7 +641,7 @@ SLIDES: list[dict] = [
             12: FOOTER,
         },
     ),
-    dict(  # 28
+    dict(  # 29
         src=31,
         bg="light",
         text={
@@ -628,7 +660,7 @@ SLIDES: list[dict] = [
             18: "Stop trusting output by eye. Engineer the proof.",
         },
     ),
-    dict(  # 29
+    dict(  # 30
         src=32,
         bg="light",
         text={
@@ -648,7 +680,7 @@ SLIDES: list[dict] = [
             8: ("TO   ", "“AGENTS.md already told you how this repo works.”"),
         },
     ),
-    dict(  # 30
+    dict(  # 31
         src=33,
         bg="light",
         text={
@@ -657,7 +689,7 @@ SLIDES: list[dict] = [
             4: "1",
             5: ("A project contract.   ", "Written once, read every session."),
             7: "2",
-            8: ("A reusable workflow.   ", "Your best prompt becomes a named command."),
+            8: ("A reusable workflow.   ", "Your best prompt becomes a skill you invoke by name."),
             10: "3",
             11: (
                 "Context on purpose.   ",
@@ -665,16 +697,17 @@ SLIDES: list[dict] = [
             ),
             13: "4",
             14: (
-                "Two agents in parallel.   ",
-                "git ",
-                "worktrees",
-                " let two work at once, then compare.",
+                "Reach real data.   ",
+                "Connect a real system over MCP. The agent sees past your repo.",
             ),
             16: "5",
-            17: ("Reach real data.   ", "Connect a system over MCP. The agent sees past your files."),
+            17: (
+                "Make the decision explicit.   ",
+                "Plan mode, so the trade-off lands on you, not in a commit.",
+            ),
         },
     ),
-    dict(  # 31
+    dict(  # 32
         src=34,
         bg="light",
         text={
@@ -702,14 +735,14 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 32
+    dict(  # 33
         src=35,
         bg="light",
         text={
             0: "MOVE 2 · CODIFY A WORKFLOW",
             1: "A good prompt, saved once, reused forever.",
             3: (
-                "Capture your “add a feature” recipe as a command",
+                "Capture your “add a feature” recipe as a skill",
                 ",",
                 " the same five steps every time:",
             ),
@@ -732,15 +765,53 @@ SLIDES: list[dict] = [
             25: "5",
             26: "SUMMARISE",
             27: "the diff at a glance",
-            29: "Where the command lives",
-            30: ".claude/commands/",
-            31: "add-feature.md",
+            29: "Where it lives",
+            30: ".claude/skills/add-feature/",
+            31: "SKILL.md",
             33: "Invoke it by name",
             34: "/add-feature “saved briefings”",
             35: "The prompt stops being something you retype. It becomes a shared, versioned asset.",
         },
     ),
-    dict(  # 33
+    dict(  # 34 — commands and skills
+        src=13,
+        bg="light",
+        text={
+            0: "COMMAND OR SKILL?",
+            1: (
+                "They are now the same mechanism",
+                " — and they are used for two different jobs.",
+            ),
+            3: "A COMMAND",
+            5: [".claude/commands/", "add-feature.md"],
+            7: "/",
+            8: [
+                "A saved prompt with a name.",
+                "You type it. That is all it is.",
+            ],
+            10: ["same", "name"],
+            11: "A SKILL  ·  the same, plus three things",
+            14: "ITS OWN FOLDER  ·  scripts, templates, reference",
+            15: [
+                ".claude/skills/add-feature/SKILL.md",
+                "Reference material costs nothing until it is used.",
+            ],
+            17: "FRONTMATTER  ·  who may invoke it",
+            18: [
+                "disable-model-invocation: true — only you",
+                "user-invocable: false — only Claude",
+            ],
+            20: (
+                "You already use skills: ",
+                "/code-review",
+                " and ",
+                "/security-review",
+                " ship with the tool. The ones your teams write are how a "
+                "convention stops depending on the person who set it.",
+            ),
+        },
+    ),
+    dict(  # 35
         src=36,
         bg="light",
         text={
@@ -761,76 +832,88 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 34
-        src=37,
-        bg="light",
-        text={
-            0: "MOVE 4 · TWO AGENTS, IN PARALLEL",
-            1: (
-                "git ",
-                "worktrees",
-                ", ",
-                "so two agents work one repo without stepping on each other.",
-            ),
-            4: "main repo",
-            5: "your source of truth",
-            6: "›",
-            8: "Agent A",
-            9: "../feat-a  ·  branch feat-a",
-            10: "›",
-            12: "Agent B",
-            13: "../feat-b  ·  branch feat-b",
-            14: "›",
-            16: "COMPARE",
-            17: ["Two takes on the", "same task.", "Which would you", "merge, and why?"],
-            19: "git worktree add ../feat-a -b feat-a   — a new branch in its own folder, its own agent.",
-            20: (
-                "Name = branch = folder. ",
-                "Small, labelled commits in each keep the parallel work mergeable.",
-            ),
-        },
-    ),
-    dict(  # 35
+    dict(  # 36
         src=38,
         bg="light",
         text={
-            0: "MOVE 5 · REACH REAL DATA WITH MCP",
+            0: "MOVE 4 · REACH REAL DATA WITH MCP",
             1: (
-                "Connect the agent to a real system",
+                "The agent is only as good as what it can see",
                 ",",
-                " not just the files in your repo.",
+                " and so far it can only see this repo.",
             ),
             3: (
                 "MCP (Model Context Protocol)",
-                " is a standard connector that lets the agent talk to external "
-                "systems — Slack, Confluence, Jira, a database, an API — through "
-                "one common interface.",
+                " is one standard connector between an agent and a real system — "
+                "Confluence, Jira, GitHub, Drive, a warehouse, your own product — "
+                "so the fifth system you connect costs a fraction of the first.",
             ),
-            5: "AN EXAMPLE FOR TODAY",
+            5: "WHAT IT CHANGES HERE",
             6: [
-                "Connect one system this team already",
-                "reads, and have the briefing cite it",
-                "alongside the feeds. Real data, not a guess.",
+                "Today the briefing reasons over public feeds.",
+                "Connected, it also knows what your teams shipped",
+                "and what customers said this week — and it can",
+                "file the follow-up, not just print the text.",
             ],
-            8: "PERMISSIONS",
+            8: "THE TWO COSTS",
             9: [
-                "A server you connect is",
-                "a door you opened.",
-                "Scope it. Review it.",
-                "Same as any dependency.",
+                "A server is a door",
+                "you opened, and can",
+                "carry injected text.",
+                "Each one spends",
+                "context before you type.",
             ],
             10: (
-                "Permissions still apply",
-                ",",
-                " connecting a system is a decision you make, not a door you leave open.",
+                "Enable what the task needs",
+                ", not everything you own. ",
+                "claude mcp add …",
+                "  then  ",
+                "/mcp",
+                "  to sign in.",
             ),
         },
     ),
-    dict(  # 36
+    dict(  # 37 — why MCP matters to this team
+        src=58,
+        bg="light",
+        text={
+            0: "WHY THIS ONE IS YOURS, NOT ENGINEERING'S",
+            1: "Four reasons MCP shows up in a strategy conversation, not just a config file.",
+            4: "DEMO vs BRIEFING",
+            6: "reach",
+            7: (
+                "Public feeds make a demo. Your own systems make a briefing nobody "
+                "else in the market could write."
+            ),
+            9: "READ, THEN ACT",
+            11: "leverage",
+            12: (
+                "An agent that can file the ticket and post the summary is a "
+                "different product from one that prints text."
+            ),
+            14: "ONE STANDARD",
+            16: "cost",
+            17: (
+                "The same protocol every time, so the fifth integration is cheap. "
+                "That is a platform decision with a budget."
+            ),
+            19: "AI-LEGIBLE DATA",
+            21: "risk",
+            22: (
+                "Whether our own systems expose a server is becoming a real limit "
+                "on what our teams can build with agents."
+            ),
+            23: (
+                "The question to take back: which of our systems can an agent reach "
+                "today, and who decided that?"
+            ),
+        },
+    ),
+    dict(  # 38
         src=39,
         bg="light",
         text={
-            0: "THE DECISION THAT NEEDS JUDGEMENT",
+            0: "MOVE 5 · THE DECISION THAT NEEDS JUDGEMENT",
             1: (
                 "This is where engineering starts",
                 ",",
@@ -855,7 +938,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 37
+    dict(  # 39
         src=40,
         bg="light",
         text={
@@ -894,7 +977,7 @@ SLIDES: list[dict] = [
             19: f"Behind? Check out {TAG_3} in the reference repo and start the next block clean.",
         },
     ),
-    dict(  # 38
+    dict(  # 40
         src=41,
         bg="light",
         text={
@@ -915,32 +998,32 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 39
+    dict(  # 41
         src=64,
         bg="light",
         text={
             0: "IN THE LAB — 38 MINUTES",
-            1: "Four blocks, on the course repo. The tag has the app and none of the discipline.",
+            1: "Five blocks, on the course repo. The tag has the app and none of the discipline.",
             5: "A",
             6: "The contract",
             7: "Write AGENTS.md. Then /clear, and prove the agent still knows the rules.",
-            8: "9 min",
+            8: "8 min",
             11: "B",
             12: "The workflow",
-            13: "Turn your add-a-feature recipe into a command you invoke by name.",
-            14: "7 min",
+            13: "Your add-a-feature recipe becomes a skill — and one Claude invokes itself.",
+            14: "8 min",
             17: "C",
             18: "Grow the app",
-            19: "Use your own command to make alerts first-class, and additive.",
-            20: "14 min",
+            19: "Use your own skill to make alerts first-class, and additive.",
+            20: "12 min",
             23: "D",
             24: "The judgement call",
             25: "Plan mode. Make it cost the options, choose one, implement it.",
-            26: "8 min",
-            27: f"Behind? Check out {TAG_3} and start the next block on working code.",
+            26: "6 min",
+            27: "Then block E, 4 min: connect one MCP server and make the briefing cite it.",
         },
     ),
-    dict(  # 40
+    dict(  # 42
         src=42,
         bg="emphasis",
         text={
@@ -955,7 +1038,7 @@ SLIDES: list[dict] = [
         },
     ),
     # ------------------------------------------ section 3 · agentic engineering
-    dict(  # 41
+    dict(  # 43
         src=29,
         bg="emphasis",
         text={
@@ -969,7 +1052,7 @@ SLIDES: list[dict] = [
         },
     ),
     # ------------------------------------------ section 3 · agentic engineering
-    dict(  # 42
+    dict(  # 44
         src=43,
         bg="emphasis",
         text={
@@ -980,7 +1063,7 @@ SLIDES: list[dict] = [
             10: "70 MINUTES   ·   FOUR MOVES   ·   ONE AGENT TEAM",
         },
     ),
-    dict(  # 43
+    dict(  # 45
         src=44,
         bg="light",
         text={
@@ -1000,7 +1083,7 @@ SLIDES: list[dict] = [
             18: "YOU ARE HERE",
         },
     ),
-    dict(  # 44
+    dict(  # 46
         src=45,
         bg="light",
         text={
@@ -1016,7 +1099,7 @@ SLIDES: list[dict] = [
             13: "Would you put this in front of the board on Monday?",
         },
     ),
-    dict(  # 45
+    dict(  # 47
         src=46,
         bg="light",
         text={
@@ -1033,7 +1116,7 @@ SLIDES: list[dict] = [
             7: ("TO   ", "“What would prove this is right, without me reading it?”"),
         },
     ),
-    dict(  # 46
+    dict(  # 48
         src=47,
         bg="light",
         text={
@@ -1053,7 +1136,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 47
+    dict(  # 49
         src=48,
         bg="light",
         text={
@@ -1073,7 +1156,7 @@ SLIDES: list[dict] = [
             22: "Hooks and CI, so the discipline survives a bad day.",
         },
     ),
-    dict(  # 48
+    dict(  # 50
         src=49,
         bg="light",
         text={
@@ -1095,7 +1178,7 @@ SLIDES: list[dict] = [
             10: "The cheapest reliability win there is: the agent self-verifies at the end of every turn.",
         },
     ),
-    dict(  # 49
+    dict(  # 51
         src=50,
         bg="light",
         text={
@@ -1118,7 +1201,7 @@ SLIDES: list[dict] = [
             15: "Seeing it fail first is the proof the test is real. A test that never failed proves nothing.",
         },
     ),
-    dict(  # 50
+    dict(  # 52
         src=21,
         bg="light",
         text={
@@ -1137,7 +1220,7 @@ SLIDES: list[dict] = [
             12: "it.fails(“does not yet scope a weekly briefing to the last seven days”)",
         },
     ),
-    dict(  # 51
+    dict(  # 53
         src=51,
         bg="light",
         text={
@@ -1155,7 +1238,7 @@ SLIDES: list[dict] = [
             19: ".claude/agents/reviewer.md     # markdown, frontmatter: name · description · tools · model",
         },
     ),
-    dict(  # 52
+    dict(  # 54
         src=52,
         bg="light",
         text={
@@ -1176,7 +1259,7 @@ SLIDES: list[dict] = [
             12: "A reviewer with no write access gives more honest reviews.",
         },
     ),
-    dict(  # 53
+    dict(  # 55
         src=53,
         bg="light",
         text={
@@ -1200,7 +1283,7 @@ SLIDES: list[dict] = [
             20: "Context isn't shared. It is passed — and only what you pass exists.",
         },
     ),
-    dict(  # 54
+    dict(  # 56
         src=54,
         bg="light",
         text={
@@ -1226,7 +1309,7 @@ SLIDES: list[dict] = [
             21: "If it stalls, the fix is almost never a better prompt. It is a clearer definition of done.",
         },
     ),
-    dict(  # 55
+    dict(  # 57
         src=55,
         bg="light",
         text={
@@ -1245,7 +1328,7 @@ SLIDES: list[dict] = [
             18: "A contract is a promise. A hook is a fact.",
         },
     ),
-    dict(  # 56
+    dict(  # 58
         src=56,
         bg="light",
         text={
@@ -1263,7 +1346,7 @@ SLIDES: list[dict] = [
             18: "Claude Code exposes about thirty events. You will use six of them.",
         },
     ),
-    dict(  # 57
+    dict(  # 59
         src=57,
         bg="light",
         text={
@@ -1303,7 +1386,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 58
+    dict(  # 60
         src=58,
         bg="light",
         text={
@@ -1324,7 +1407,7 @@ SLIDES: list[dict] = [
             23: "The first two are this lab. The other two take about a minute each.",
         },
     ),
-    dict(  # 59
+    dict(  # 61
         src=59,
         bg="light",
         text={
@@ -1343,7 +1426,7 @@ SLIDES: list[dict] = [
             20: ".claude/settings.json  +  .claude/hooks/     ·     manage them with /hooks",
         },
     ),
-    dict(  # 60
+    dict(  # 62
         src=60,
         bg="light",
         text={
@@ -1381,7 +1464,7 @@ SLIDES: list[dict] = [
             33: "code.claude.com/docs/en/hooks",
         },
     ),
-    dict(  # 61
+    dict(  # 63
         src=61,
         bg="light",
         text={
@@ -1406,7 +1489,45 @@ SLIDES: list[dict] = [
             19: "If you cannot test it, score it. If you cannot score it, do not automate it.",
         },
     ),
-    dict(  # 62
+    dict(  # 64 — parallel agents, now that the harness is real
+        src=37,
+        bg="light",
+        text={
+            0: "AND NOW YOU CAN RUN MORE THAN ONE",
+            1: (
+                "This belongs here, not in section 2",
+                ": one agent you can watch. Three you cannot.",
+            ),
+            4: "main repo",
+            5: "your source of truth",
+            6: "›",
+            8: "Agent A  ·  its own worktree",
+            9: "claude -w alerts-ui",
+            10: "›",
+            12: "Agent B  ·  its own worktree",
+            13: "claude -w brief-window --bg",
+            14: "›",
+            16: "YOU",
+            17: [
+                "Three green diffs.",
+                "Which one ships?",
+                "That judgement does",
+                "not scale by adding",
+                "more agents.",
+            ],
+            19: (
+                "claude -w <name>",
+                "  — a new branch, in its own folder, with an agent already in it. "
+                "One command, not three.",
+            ),
+            20: (
+                "The harness is what makes this safe. ",
+                "Each worktree has to come back green on its own; three passing "
+                "checks still do not prove the three belong in one repo.",
+            ),
+        },
+    ),
+    dict(  # 65
         src=62,
         bg="light",
         text={
@@ -1430,7 +1551,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 63
+    dict(  # 66
         src=63,
         bg="emphasis",
         text={
@@ -1445,12 +1566,12 @@ SLIDES: list[dict] = [
             8: "It is also how you already run a team you cannot read line by line.",
         },
     ),
-    dict(  # 64
+    dict(  # 67
         src=64,
         bg="light",
         text={
             0: "IN THE LAB — 42 MINUTES",
-            1: "Four blocks. You orchestrate; you do not type the implementation.",
+            1: "Four blocks, and a fifth if you are quick. You orchestrate; you do not type.",
             5: "A",
             6: "The harness",
             7: "One command: lint, types, tests. Then tests over the digest, failing first.",
@@ -1467,10 +1588,10 @@ SLIDES: list[dict] = [
             24: "Lock it in",
             25: "Two hooks, CI, a security pass. Prove the guardrail blocks you.",
             26: "6 min",
-            27: f"Behind? Check out {TAG_3} and start the block clean. Using the net is expected.",
+            27: "Ahead? Block E: claude -w, two agents, two worktrees, one decision. Behind? Check out the tag.",
         },
     ),
-    dict(  # 65
+    dict(  # 68
         src=65,
         bg="light",
         text={
@@ -1488,7 +1609,7 @@ SLIDES: list[dict] = [
             22: ("Enforce it in the tool.   ", "Hooks and CI, not good intentions."),
         },
     ),
-    dict(  # 66
+    dict(  # 69
         src=66,
         bg="light",
         text={
@@ -1509,7 +1630,7 @@ SLIDES: list[dict] = [
             22: "Start where the diffs already make someone nervous.",
         },
     ),
-    dict(  # 67
+    dict(  # 70
         src=67,
         bg="emphasis",
         text={

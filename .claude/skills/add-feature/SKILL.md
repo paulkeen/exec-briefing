@@ -1,6 +1,8 @@
 ---
-description: Explore, plan, implement, verify and summarise a feature, following AGENTS.md.
+name: add-feature
+description: Explore, plan, implement, verify and summarise a feature on Executive Briefing, following AGENTS.md. Use when asked to add or change a feature in this repo.
 argument-hint: <what the feature should do, as an outcome>
+disable-model-invocation: true
 ---
 
 Feature request: $ARGUMENTS
@@ -20,3 +22,10 @@ Work it in five steps, in order, and show me each one.
 5. **Summarise** with `git diff --stat`: what you verified, and what you left out.
 
 Do not ask me to open files or type code. Report symptoms, not instructions.
+
+---
+
+This is a **user-invoked** skill: `disable-model-invocation: true` means Claude never
+starts it on its own. You choose when a feature run begins. Compare
+`briefing-conventions`, which is the opposite — Claude reaches for it unasked, and you
+cannot invoke it at all.

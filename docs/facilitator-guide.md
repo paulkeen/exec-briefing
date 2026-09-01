@@ -39,10 +39,10 @@ room re-implementing features that are already there.
 
 | Tag | Starts Section | Must NOT contain |
 |---|---|---|
-| `course/section-2` | 2 | `AGENTS.md`, `CLAUDE.md`, `.claude/`, `server/tests/`, `.github/`, the `check`/`typecheck`/`test` scripts — **and** the alerts feature and the digest cap, because blocks C and D build those |
+| `course/section-2` | 2 | `AGENTS.md`, `CLAUDE.md`, `.claude/` (skills, agents, hooks, settings), `server/tests/`, `.github/`, the `check`/`typecheck`/`test` scripts — **and** the alerts feature and the digest cap, because blocks C and D build those |
 | `course/section-3` | 3 | `.claude/agents/`, `.claude/hooks/`, `.claude/settings.json`, `server/tests/`, `.github/`, the `check`/`typecheck`/`test` scripts |
 
-`course/section-3` keeps `AGENTS.md`, `CLAUDE.md`, `.claude/commands/add-feature.md`,
+`course/section-3` keeps `AGENTS.md`, `CLAUDE.md`, `.claude/skills/add-feature/`,
 the alerts feature and the digest cap. That is exactly the output of Section 2, so
 anyone who fell behind can pick up where the room is.
 
@@ -84,7 +84,7 @@ git commit -am "course: revert alerts and the digest cap for section 2"
 git tag course/section-2
 
 # --- section 3 starting point: replay section 2's output ---
-git checkout main -- AGENTS.md CLAUDE.md .claude/commands/add-feature.md \
+git checkout main -- AGENTS.md CLAUDE.md .claude/skills/add-feature \
   server/src/alerts.ts server/src/briefing.ts server/src/config.ts \
   server/src/routes/briefing.ts server/src/routes/feeds.ts server/src/feeds.ts \
   web/src/components/Sidebar.tsx web/src/components/AdminModal.tsx \
@@ -143,9 +143,9 @@ Monday morning?* It takes ninety seconds and it sets up the app.
 
 | Section | They stop | They learn | On the app |
 |---|---|---|---|
-| 1 · Vibe Coding | reaching for the keyboard | the loop, what an agent is, context, plan review, symptom reporting | it runs, on their own machine, mostly |
-| 2 · Vibe Engineering | re-explaining themselves | contracts, commands, deliberate context, arbitrating a real trade-off | alerts become a real feature; the digest cap is chosen, not inherited |
-| 3 · Agentic Engineering | trusting output by eye | harness, narrow sub-agents, agent teams, hooks, evals | hardened: tests, three sub-agents, a feature shipped test-first, hooks, CI |
+| 1 · Vibe Coding | reaching for the keyboard | the loop, what an agent is, context, plan mode and plan review, symptom reporting | it runs, on their own machine, mostly |
+| 2 · Vibe Engineering | re-explaining themselves | contracts, skills, deliberate context, MCP, arbitrating a real trade-off | alerts become a real feature; the digest cap is chosen, not inherited |
+| 3 · Agentic Engineering | trusting output by eye | harness, narrow sub-agents, agent teams, hooks, evals, parallel agents | hardened: tests, three sub-agents, a feature shipped test-first, hooks, CI |
 
 The transferable content is Section 3. If you are running late, take it out of
 Section 2, never out of Section 3.
@@ -174,9 +174,9 @@ session. Do not let a tooling problem surface at 10:45.
 
 ## 6. Section 1 · Vibe Coding (40 min), and the reset (5 min)
 
-### Teach (26 min) — slides 8–24
+### Teach (26 min) — slides 8–25
 
-Seventeen slides, about ninety seconds each. The shape: what vibe coding is
+Eighteen slides, about eighty-five seconds each. The shape: what vibe coding is
 (10), the loop (11), what an agent actually is (12), then the two slides that do
 the most work in the whole section — **one box, two voices** (13) and **context
 engineering** (14). Those two are why an exec stops treating the model as
@@ -188,13 +188,24 @@ Slide 15 is the rule for the section: **resist the keyboard.** Say the second
 half out loud — this is harder for the people in the room who are still good at
 writing code, and that is most of them.
 
-Slides 19 and 20, the cockpit and the fuel gauge, pay back the context stack
-from slide 14: four moves, and a gauge that tells you which one to reach for.
-Land those as a pair.
+Slides 19, 20 and 21 — the cockpit, plan mode and the fuel gauge — pay back the
+context stack from slide 14: four moves on what it knows, one on what it does
+next, and a gauge that tells you which to reach for. Land them as a run of three.
 
-Slide 24 collects the five rules. Read them; don't explain them again.
+**Slide 20, plan mode. Do not teach this twice.** Slide 17 already made the
+argument (review the plan, don't write it); slide 20 is only the mechanism —
+`Shift+Tab` until it says plan, or `/plan "the task"`. Sixty seconds: the ✕
+panel, the ✓ panel, the keystroke. Then tell them where it comes back: Section 2,
+Block D, is the one place today where the agent must hand them a decision instead
+of quietly making it, and plan mode is how they force that.
 
-### Lab (14 min) — slide 25
+If the room is running long here, this is the slide to compress, never to skip —
+the whole judgement-call block after the break depends on them knowing the
+keystroke.
+
+Slide 25 collects the five rules. Read them; don't explain them again.
+
+### Lab (14 min) — slide 26
 
 Handout, Section 1, blocks A to D.
 
@@ -223,29 +234,54 @@ Wait until the room confirms it runs. Section 2 does not start until it does.
 
 ## 7. Section 2 · Vibe Engineering (60 min)
 
-### Teach (17 min) — slides 27–39
+### Teach (19 min) — slides 28–40
 
-Slides 31 to 35 are the five moves, about ninety seconds each. Slides 27 to 30
-are thirty seconds each. That leaves four minutes for slide 36, which is where
-they belong.
+Slides 32 to 38 are the five moves, about ninety seconds each — with two of them
+carrying a second slide, so seven slides for five moves. Slides 28 to 31 are
+thirty seconds each. That leaves four minutes for slide 38, which is where they
+belong.
 
 **Move 1, the contract.** The line that lands: *a contract is a promise, and a
 promise is what you have instead of enforcement.* It sets up Section 3's hook
 slide, which is the same idea with teeth.
 
-**Move 4, worktrees.** Optional if you are behind. Nobody's day is worse for
-skipping it.
+**Move 2, and slide 34 · commands and skills.** Do not turn this into a config
+lecture. Two sentences do the work: custom commands and skills are now the same
+mechanism, and the frontmatter is what makes them different jobs. Then the only
+distinction worth their attention — **you invoke a workflow; Claude invokes
+knowledge.** `/add-feature` has consequences, so it carries
+`disable-model-invocation: true` and waits for a human. `briefing-conventions` is
+standing knowledge, so it carries `user-invocable: false` and loads itself when
+the briefing files are touched. If someone asks "so which do we write?", the
+answer is both, for different things, and the course repo has one of each.
 
-**Move 5, MCP.** Keep it concrete and Culture Amp specific: one system this team
-already reads, cited in the briefing alongside the feeds. Then the permissions
-line, because an exec room hears "connect it to everything" and someone in it
-owns that risk.
+The line that lands: *a convention that lives in a person's prompts leaves when
+they do. A skill is how it stays.*
 
-**Slide 36, the judgement call.** This is the most persuasive thing you will say
-in Section 2. Make the agent produce a per-briefing cost in dollars during the
-lab and read it out. The decision is not interesting in the abstract; it is
-interesting when the difference between two defensible architectures is a number
-on the screen.
+**Move 4, MCP — slides 36 and 37.** This is the move most likely to turn into a
+decision after the session, so give it its two slides properly.
+
+Slide 36 is the mechanism, and the two costs. Say the second one plainly: every
+connected server spends context before anyone types a word, and a server that
+fetches outside content can carry instructions back to your agent. An exec room
+hears "connect it to everything", and someone in that room owns that risk.
+
+Slide 37 is the one for them, not for engineering. Read the four cards, then ask
+the question at the bottom out loud and let it sit: **which of our systems can an
+agent reach today, and who decided that?** Nobody usually knows. That silence is
+the most valuable thirty seconds in Section 2.
+
+**Demo it live rather than describing it.** Have one server already connected on
+your machine before the room fills — `claude mcp list` to prove it, then one
+prompt that makes the briefing cite something from it. Ninety seconds of a real
+answer beats five minutes of protocol diagram.
+
+**Move 5, slide 38, the judgement call.** This is the most persuasive thing you
+will say in Section 2. Make the agent produce a per-briefing cost in dollars
+during the lab and read it out. The decision is not interesting in the abstract;
+it is interesting when the difference between two defensible architectures is a
+number on the screen. Plan mode is what forces it into the open — the same
+Shift+Tab they met on slide 20.
 
 One caveat you must say out loud, because it is the same lesson as Section 3:
 **the agent does not reliably know current prices.** Have someone open
@@ -254,20 +290,36 @@ per-token rate the agent used before anyone believes the total. A room that
 catches its own agent inventing a price has learned more than a room that got a
 tidy number.
 
-### Lab (38 min) — slide 39
+### Lab (38 min) — slide 41
 
-Handout, Section 2, blocks A to D. Nine, seven, fourteen, eight.
+Handout, Section 2, blocks A to E. Eight, eight, twelve, six, four.
 
 Block A's second prompt is the one that teaches. After `/clear`, if the agent
 answers the rule from `AGENTS.md`, the contract is real. If it starts grepping,
 their contract is too vague to be worth reading, and that is a better lesson than
 a contract that happened to work.
 
-Block C is where the time goes and where the time gets lost. Thirty minutes into
-the lab, tell the room to wrap C wherever it is and move to D. D is the block
+Block B now builds two skills, and the second one is the point: the one Claude
+invokes itself. Remind them to restart Claude Code before Block C, or
+`/add-feature` will not exist yet and they will lose two minutes finding out why.
+
+Be precise about why, because someone will ask: Claude Code *does* watch skill
+directories and picks up edits live. The restart is only needed here because
+`.claude/skills/` did not exist when the session started. `.claude/agents/` is
+never watched, which is why Section 3's block B needs a restart too.
+
+Block C is where the time goes and where the time gets lost. Twenty-eight minutes
+into the lab, tell the room to wrap C wherever it is and move to D. D is the block
 they will still be talking about next week; C is just a feature.
 
-### Reflect (5 min)
+**Block E, MCP, four minutes, and know what you are asking for.** Anyone who
+already has a server configured — Confluence, Jira, GitHub, Drive — runs the
+enrichment prompt and gets a real answer. Anyone who does not will spend the four
+minutes in an OAuth flow and get nothing, so say up front: *if `claude mcp list`
+is empty, watch mine instead.* Put your screen up and run it. Do not let eight
+people start authenticating at once; that is how a section overruns.
+
+### Reflect (3 min)
 
 Two questions, hands up:
 
@@ -279,7 +331,7 @@ volunteers.
 
 ---
 
-## 8. Section 3 · Agentic Engineering (65 min)
+## 8. Section 3 · Agentic Engineering (70 min)
 
 ### The core idea
 
@@ -289,16 +341,23 @@ correct. So you stop being the line reviewer and become the person who designs
 how correctness gets proved. That is the whole section and it is the one thing
 this room can act on with their own teams on Monday.
 
-### Teach (26 min) — slides 42–63
+### Teach (25 min) — slides 44–66
 
-Four moves, plus the trap and the evals slide.
+Four moves, the trap, the evals slide, and the one about running several agents at
+once.
 
-**Slide 49, the tests are the spec.** The prompt is on the slide. Point out that
+**Two of these are reference pages, so skip them from the front.** Slide 55 (how
+the handoff works) and slide 62 (the full hook catalogue) exist so nobody has to
+take notes; answer from them on demand instead of teaching them. That is where the
+minute for slide 64 comes from — the decision is already made, so nobody is doing
+arithmetic at 11:40.
+
+**Slide 51, the tests are the spec.** The prompt is on the slide. Point out that
 the tests are over `server/src/briefing.ts`, which holds the system prompt and
 the digest. In this app the prompt *is* the product, so the tests are the spec in
 the most literal sense.
 
-**Slide 50, the "this week" trap.** Teach this. Do not fix it.
+**Slide 52, the "this week" trap.** Teach this. Do not fix it.
 
 The setup: ask for this week's briefing. It comes back beautifully written. Every
 article it cites is real. Nothing is fabricated. And it is wrong, because nothing
@@ -311,22 +370,40 @@ Then say what to do with a gap you are not going to close today: record it as an
 expected-to-fail test with the reason in the comment. A recorded gap survives a
 refactor. A note in your head does not. Section 3's lab closes it.
 
-**Slides 51 to 53, the sub-agents.** The line worth landing: *a reviewer with no
+**Slides 53 to 55, the sub-agents.** The line worth landing: *a reviewer with no
 write access gives more honest reviews.* One with write access fixes things
 quietly instead of reporting them, and you lose the finding.
 
-**Slide 59, exit codes.** This is the slide people thank you for. Unix says 1
+**Slide 61, exit codes.** This is the slide people thank you for. Unix says 1
 means failure; a policy hook that exits 1 enforces nothing at all. Exit 2 blocks,
 and stderr becomes the reason handed back to the agent. Say the numbers twice.
 
-**Slide 61, evals.** For an exec audience this is the most portable idea in the
+**Slide 63, evals.** For an exec audience this is the most portable idea in the
 session, because most of what their teams are shipping on models has no correct
 answer. A test asks *is this correct*; an eval asks *is this good enough* and
 answers with a number. Gate on the score dropping, not on perfection.
 
-### Lab (42 min) — slide 64
+**Slide 64, running more than one agent.** This lives here, at the end, for a
+reason worth stating out loud: **parallelism is what the harness buys you.** One
+agent you can watch. Three you cannot, so each one needs its own copy of the repo
+and each one has to come back green on its own. Teaching worktrees in Section 2,
+before there was a single test, would have been teaching people to merge three
+unverified diffs faster.
 
-Handout, Section 3, blocks A to D. Thirteen, nine, fourteen, six.
+The mechanism is one command — `claude -w <name>` makes the branch, makes the
+folder, and puts an agent in it; `--bg` runs it without a terminal, and
+`claude agents` / `attach` / `logs` / `rm` manage the set. Say that the old
+`git worktree add` recipe still works and does the same job in three steps.
+
+Then the honest limit, because this is an exec room and it is the transferable
+part: three diffs that each pass `make check` can still contradict each other.
+The harness proves each one is internally sound. Deciding which ships is
+judgement, and it does not scale by adding agents.
+
+### Lab (42 min) — slide 67
+
+Handout, Section 3, blocks A to D, and E if they are quick. Thirteen, nine,
+fourteen, six.
 
 Block A ends with the trap prompt. Do not let anyone fix it.
 
@@ -338,6 +415,11 @@ is fiddly.
 
 If you are behind: cut block D to four minutes by dropping CI, or cut block C to
 ten by giving them the reviewer's findings yourself. Never cut D entirely.
+
+If someone is ahead, block E is where they go: `claude -w`, two agents on the same
+feature in two worktrees, then one decision. It is the closest thing in the day to
+what their week actually looks like, and the reviewer sub-agent they built in block
+B is what makes choosing between two plausible diffs quick.
 
 ### Reflect (3 min)
 
@@ -351,11 +433,11 @@ Take three answers. If nobody says "the harness", say it for them.
 Two or three people show one thing, three minutes total. Best material is
 usually somebody's hook message, or a reviewer finding that was actually right.
 
-Then slides 65 to 67. Land the close on slide 66, not 67: this week, ask for the
+Then slides 68 to 70. Land the close on slide 69, not 70: this week, ask for the
 harness. This month, one sub-agent and one hook. This quarter, CI, an eval, and a
 named owner. Start where the diffs already make someone nervous.
 
-The last thing to say, and it is on slide 67: the sign-off is still theirs.
+The last thing to say, and it is on slide 70: the sign-off is still theirs.
 Automate the generation, automate the verification, keep the accountability
 human.
 
@@ -392,7 +474,7 @@ git checkout course/section-3 && make setup && make dev    # and again
 **During every section**
 
 - Say the section's one rule out loud before the lab, not during it (slides 15,
-  38 and 63).
+  40 and 66).
 - Call time on the lab yourself. Nobody stops on their own.
 - Name the block someone is behind on and point them at the tag. Out loud, so it
   is normalised rather than a confession.
@@ -411,6 +493,9 @@ git checkout course/section-3 && make setup && make dev    # and again
 | The agent team stalls in block C | It is almost never the prompt. Ask them to state the definition of done in one sentence, then paste that. |
 | Section 2 overran and it is 10:50 | Cut Section 2's reflect and go straight into 3. Everyone checks out `course/section-3`. |
 | Someone finished everything at 11:20 | Point them at the eval stretch in the handout. It is the best thing in the document. |
+| Block E: nobody has an MCP server connected | Expected for most of the room. Run it on your screen instead — one server, one enrichment prompt. Do not let eight people start an OAuth flow at once. |
+| An MCP server connects but returns nothing useful | Move on. The teaching point is on slides 36 and 37, not in the tool output; the lab block is a bonus, not the lesson. |
+| Someone asks whether to write a skill or a command | Both create `/name`. Skill if it needs its own folder, or if Claude should reach for it unasked. That is the whole answer; do not spend the section on it. |
 
 **The answer key.** When block D's hooks will not behave, these two files are in
 this repo already and are the fastest way to unblock someone:
@@ -421,12 +506,17 @@ this repo already and are the fastest way to unblock someone:
   guardrail, including the `exit 2` that makes it enforcement and the
   no-commits-yet case that would otherwise wave every edit through.
 
-The sub-agents and the `/add-feature` command are in
-[`.claude/agents/`](../.claude/agents) and
-[`.claude/commands/`](../.claude/commands) for the same reason. Note there are
-**four** agents in there, not three: `test-writer`, `reviewer` and `verifier` are
-what block B builds, and `briefing-grader` is the finished answer to the eval
-stretch. Don't hand that one out until somebody has tried it.
+The sub-agents and the skills are in [`.claude/agents/`](../.claude/agents) and
+[`.claude/skills/`](../.claude/skills) for the same reason. Note there are **four**
+agents in there, not three: `test-writer`, `reviewer` and `verifier` are what block
+B builds, and `briefing-grader` is the finished answer to the eval stretch. Don't
+hand that one out until somebody has tried it.
+
+There are **two** skills, and the pair is the teaching point for block B:
+`add-feature` is user-invoked (`disable-model-invocation: true`) and
+`briefing-conventions` is model-invoked (`user-invocable: false`, scoped with
+`paths:`). Read them side by side before you teach slide 34 — the frontmatter is
+the whole distinction.
 
 ---
 

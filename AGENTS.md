@@ -48,6 +48,24 @@ never relax a rule to make it pass.
 - **The API key never reaches the browser.** Every model call goes through
   `server/src/routes/briefing.ts`.
 
+## The agent config in this repo
+
+`.claude/` is part of the contract, not decoration:
+
+- `skills/add-feature/SKILL.md` — the five-step feature workflow. **User-invoked**
+  (`disable-model-invocation: true`), so a feature run starts when you say so: `/add-feature "…"`.
+- `skills/briefing-conventions/SKILL.md` — the rules for changing what the model sees.
+  **Model-invoked** (`user-invocable: false`, scoped with `paths:`), so it loads itself
+  when the briefing files are in play and never appears in the `/` menu.
+- `agents/` — `reviewer` (read-only), `test-writer`, `verifier`, `briefing-grader`.
+- `hooks/guard_briefing.mjs` + `settings.json` — a `Stop` hook running `make check`, and a
+  `PreToolUse` hook that blocks an edit to `briefing.ts` with no test. It exits 2, which is
+  what makes it a block rather than a log line.
+
+Custom commands and skills are the same mechanism: `.claude/commands/x.md` and
+`.claude/skills/x/SKILL.md` both give you `/x`. Prefer a skill — it can carry its own
+folder of supporting files, and its frontmatter decides who may invoke it.
+
 ## Hard rules
 
 - **Never change `server/src/briefing.ts` without adding or updating a test.** The
