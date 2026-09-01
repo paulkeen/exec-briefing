@@ -3,10 +3,9 @@
 
 The markdown is the source of truth: edit docs/*.md, then run `make docs`.
 
-Layout follows the Tech Council of Australia course documents this program is
-adapted from — full-bleed cover, running header and footer, purple heading
-scale, shaded TERMINAL/PROMPT panels with an accent bar, and tables with a
-solid header row — with Culture Amp's palette in place of theirs.
+Layout: full-bleed cover, running header and footer, purple heading scale,
+shaded TERMINAL/PROMPT panels with an accent bar, and tables with a solid
+header row, all in Culture Amp's palette.
 
 Colours: the purples and greys are Kaizen primitives (purple-700 #4A234D,
 purple-600 #5F3361, purple-500 #844587, purple-100 #F4EDF8, gray-100 #F9F9F9,
@@ -31,25 +30,39 @@ from docx.shared import Inches, Pt, RGBColor, Twips
 # --------------------------------------------------------------------------
 # Palette
 # --------------------------------------------------------------------------
-COVER_BG = '4A234D'      # Kaizen purple-700
-H1 = '5F3361'            # Kaizen purple-600
-H2 = '844587'            # Kaizen purple-500
-H3 = '595959'            # neutral grey
-INK = '1C1C1E'
-MUTED = '57575F'
-LABEL = '878792'         # Kaizen gray-500
-ACCENT = 'C68600'        # Kaizen yellow-600 — the one warm accent
-TABLE_HEAD = '844587'    # purple-500
-TABLE_ROW = 'F4EDF8'     # Kaizen purple-100
-TABLE_BORDER = 'E1D3E6'  # derived
-PANEL_FILL = 'FAF7FB'    # derived
-PANEL_BORDER = 'EAEAEC'  # Kaizen gray-300
-RULE = 'EFE6F2'          # derived
-CODE_INK = '2A2A2E'
+# Culture Amp's official palette, the same values the slide deck uses. The
+# reference handout was set in Tech Council's violet `#5E02D1` with an amber
+# accent; the equivalents here are Bright purple and, in place of the amber,
+# Purple light — so the document stays one hue, like the deck.
+PURPLE_UL = 'F4EDF8'     # purple ultra-light
+PURPLE_LIGHT = 'DFC9EA'  # purple light
+PURPLE_BRIGHT = '9A36B2' # purple bright — the brand purple, and the logo's own
+PURPLE_ORGANIC = '7C316A'
+PALE = 'FEFBF9'
+TAN = 'F6EFEA'
+INK = '171A1B'
 
-BODY_FONT = 'Arial'
-DISPLAY_FONT = 'Georgia'
+COVER_BG = PURPLE_BRIGHT       # full-bleed, as the deck's cover and dividers are
+COVER_RULE = PURPLE_LIGHT      # the hairline the reference set in amber
+H1 = PURPLE_BRIGHT
+H2 = PURPLE_BRIGHT             # one purple for both, as the reference does
+H3 = '595959'                  # neutral grey, as the reference does
+MUTED = '5F6567'               # body grey, 5.9:1 on white
+LABEL = '5F6567'
+TABLE_HEAD = PURPLE_BRIGHT
+TABLE_ROW = PURPLE_UL
+TABLE_BORDER = PURPLE_LIGHT
+PANEL_FILL = TAN               # TERMINAL blocks
+PROMPT_FILL = PURPLE_UL        # PROMPT blocks, so the two read apart
+PANEL_BORDER = PURPLE_LIGHT
+RULE = PURPLE_LIGHT
+CODE_INK = INK
+
+BODY_FONT = 'Inter'            # Culture Amp's brand typeface, as in the deck
+DISPLAY_FONT = 'Inter'
 MONO_FONT = 'Consolas'
+
+ROOT = Path(__file__).resolve().parent.parent
 
 PAGE_W = Twips(12240)    # US Letter, as the source documents use
 PAGE_H = Twips(15840)
@@ -98,6 +111,28 @@ def panel_borders(table) -> None:
     borders.append(_el('w:bottom', val='single', sz=4, space=0, color=PANEL_BORDER))
     borders.append(_el('w:right', val='single', sz=4, space=0, color=PANEL_BORDER))
     table._tbl.tblPr.append(borders)
+
+
+def table_width(table, width) -> None:
+    """Pin a table to an exact width: tblW, the layout algorithm, and the grid."""
+    tblPr = table._tbl.tblPr
+    for tag in ('w:tblW', 'w:tblLayout'):
+        for old in tblPr.findall(qn(tag)):
+            tblPr.remove(old)
+    tblPr.append(_el('w:tblW', type='dxa', w=int(width.twips)))
+    tblPr.append(_el('w:tblLayout', type='fixed'))
+    grid = table._tbl.find(qn('w:tblGrid'))
+    if grid is not None:
+        for col in grid.findall(qn('w:gridCol')):
+            col.set(qn('w:w'), str(int(width.twips)))
+
+
+def dont_split(table) -> None:
+    """Keep every row of a table whole. A prompt panel sliced across a page
+    break is unreadable — better that the whole box moves to the next page."""
+    for row in table.rows:
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(_el('w:cantSplit'))
 
 
 def row_height(row, twips: int, rule='exact') -> None:
@@ -153,6 +188,23 @@ INLINE = re.compile(
 )
 
 
+def heal_emphasis(lines: list[str]) -> list[str]:
+    """Re-join lines that a soft wrap split through the middle of **bold**.
+
+    The source markdown wraps at 80 columns, so a span can open on one line and
+    close on the next. Rendering line by line would then print the asterisks
+    literally. An odd count of `**` means the span is still open, so the next
+    line belongs to it.
+    """
+    out: list[str] = []
+    for line in lines:
+        if out and out[-1].count('**') % 2:
+            out[-1] = out[-1].rstrip() + ' ' + line.lstrip()
+        else:
+            out.append(line)
+    return out
+
+
 def add_inline(paragraph, text: str, *, base_font=BODY_FONT, base_size=None,
                base_color=None, base_bold=False, base_italic=False,
                mono_size=None) -> None:
@@ -196,9 +248,12 @@ def add_inline(paragraph, text: str, *, base_font=BODY_FONT, base_size=None,
         elif link:
             label, url = re.match(r'\[([^\]]+)\]\(([^)]+)\)', link).groups()
             recurse(label)
-            # Only spell the target out when the label does not already carry it.
+            # Only spell the target out for a real web address the reader might
+            # type, and only when the label does not already carry it. A relative
+            # path like ../AGENTS.md is a repo link, not something to print.
             bare = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
-            if not url.startswith('#') and bare not in label and label not in url:
+            if (url.startswith(('http://', 'https://'))
+                    and bare not in label and label not in url):
                 r = paragraph.add_run(f' ({bare})')
                 style(r)
                 r.font.color.rgb = RGBColor.from_string(H2)
@@ -342,6 +397,10 @@ def add_cover(doc: Document, title_lines: list[str], subtitle: str,
 
     table = doc.add_table(rows=1, cols=1)
     table.autofit = False
+    # A page-sized table only bleeds to the edges if the table width, the grid
+    # column and the cell all say so. Setting the cell alone leaves a white
+    # margin down the right in Word and in LibreOffice.
+    table_width(table, PAGE_W)
     cell = table.cell(0, 0)
     cell.width = PAGE_W
     cell_shade(cell, COVER_BG)
@@ -351,7 +410,7 @@ def add_cover(doc: Document, title_lines: list[str], subtitle: str,
     body = cell.paragraphs[0]
     no_space(body, after=0)
     rule = body
-    paragraph_border(rule, 'bottom', ACCENT, sz=24, space=0)
+    paragraph_border(rule, 'bottom', COVER_RULE, sz=24, space=0)
     rule.paragraph_format.space_after = Pt(26)
 
     for text in title_lines:
@@ -390,27 +449,30 @@ def add_cover(doc: Document, title_lines: list[str], subtitle: str,
         r.font.name = BODY_FONT
         r.font.size = Pt(13)
         r.font.bold = True
-        r.font.color.rgb = RGBColor.from_string(ACCENT)
+        r.font.color.rgb = RGBColor.from_string(COVER_RULE)
         r = p.add_run(rest)
         r.font.name = BODY_FONT
         r.font.size = Pt(13)
         r.font.color.rgb = RGBColor.from_string('FFFFFF')
 
-    # Footer strip inside the cover: wordmark + url.
+    # Footer strip inside the cover: the real reversed wordmark, plus the url.
     foot = cell.add_paragraph()
     no_space(foot, before=54, after=0)
-    r = foot.add_run('CULTURE AMP')
-    r.font.name = BODY_FONT
-    r.font.size = Pt(12)
-    r.font.bold = True
-    r.font.color.rgb = RGBColor.from_string('FFFFFF')
-    rPr = r._element.get_or_add_rPr()
-    rPr.append(_el('w:spacing', val=90))     # letter-spaced caps, in place of a logo
-    r = foot.add_run('     cultureamp.com')
+    wordmark = ROOT / 'assets' / 'brand' / 'wordmark-white.png'
+    if wordmark.exists():
+        foot.add_run().add_picture(str(wordmark), width=Inches(1.85))
+    else:
+        r = foot.add_run('CULTURE AMP')
+        r.font.name = BODY_FONT
+        r.font.size = Pt(12)
+        r.font.bold = True
+        r.font.color.rgb = RGBColor.from_string('FFFFFF')
+        r._element.get_or_add_rPr().append(_el('w:spacing', val=90))
+    r = foot.add_run('        cultureamp.com')
     r.font.name = BODY_FONT
     r.font.size = Pt(11)
     r.font.bold = True
-    r.font.color.rgb = RGBColor.from_string(ACCENT)
+    r.font.color.rgb = RGBColor.from_string(COVER_RULE)
 
 
 def add_body_section(doc: Document, header_left: str, header_right: str,
@@ -473,8 +535,9 @@ def add_panel(doc: Document, label: str | None, text: str, mono=True) -> None:
     cell_shade(cell, PANEL_FILL)
     cell_margins(cell, top=120, start=160, bottom=120, end=160)
     panel_borders(table)
+    dont_split(table)
 
-    lines = text.split('\n')
+    lines = text.split('\n') if mono else heal_emphasis(text.split('\n'))
     first = cell.paragraphs[0]
     for idx, line in enumerate(lines):
         p = first if idx == 0 else cell.add_paragraph()
@@ -504,8 +567,9 @@ def add_prompt_panel(doc: Document, label: str, body: str) -> None:
 
     table = doc.add_table(rows=1, cols=1)
     cell = table.cell(0, 0)
-    cell_shade(cell, PANEL_FILL)
+    cell_shade(cell, PROMPT_FILL)
     cell_margins(cell, top=140, start=160, bottom=140, end=160)
+    dont_split(table)
     panel_borders(table)
 
     paras = [blk for blk in body.split('\n\n')]
@@ -513,7 +577,7 @@ def add_prompt_panel(doc: Document, label: str, body: str) -> None:
     for idx, chunk in enumerate(paras):
         p = first if idx == 0 else cell.add_paragraph()
         no_space(p, before=0 if idx == 0 else 6, after=0, line=1.2)
-        for j, line in enumerate(chunk.split('\n')):
+        for j, line in enumerate(heal_emphasis(chunk.split('\n'))):
             if j:
                 p.add_run().add_break()
             add_inline(p, line, base_font=MONO_FONT, base_size=Pt(9),
@@ -574,11 +638,19 @@ PROMPT_LABEL = re.compile(r'^\*\*(PROMPT[^*]*)\*\*\s*$', re.I)
 
 
 def render(doc: Document, blocks: list[tuple]) -> None:
+    seen_h1 = False
     for block in blocks:
         kind = block[0]
 
         if kind == 'heading':
             level, text = block[1], block[2]
+            # Level 1 is a part title — "The prompts", "Golden rules". Each gets
+            # its own page so the handout can be flicked through by part, and so
+            # one never strands at the foot of a page.
+            if level == 1 and seen_h1:
+                doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+            if level == 1:
+                seen_h1 = True
             p = doc.add_paragraph(style=f'Heading {min(level, 4)}')
             add_inline(p, text, base_size=None, base_color=None)
             style_color = {1: H1, 2: H2, 3: H3, 4: MUTED}[min(level, 4)]
@@ -641,8 +713,8 @@ COVERS = {
         title=['Agentic', 'Engineering'],
         subtitle='Student Handout',
         strap=['For Culture Amp’s executive team',
-               'Three hours  ·  one app  ·  every prompt you need'],
-        sections=['01 Stand it up', '02 Vibe Engineering', '03 Agentic Engineering'],
+               'One app  ·  three rungs  ·  every prompt you need'],
+        sections=['01 Vibe Coding', '02 Vibe Engineering', '03 Agentic Engineering'],
         header_right='Student Handout',
         docprops='Executive Briefing — Student Handout',
     ),
@@ -651,8 +723,8 @@ COVERS = {
         title=['Agentic', 'Engineering'],
         subtitle='Facilitator Guide',
         strap=['For Culture Amp’s executive team',
-               'Run of day  ·  what to say  ·  what to watch for'],
-        sections=['01 Stand it up', '02 Vibe Engineering', '03 Agentic Engineering'],
+               'Run of session  ·  what to say  ·  what to watch for'],
+        sections=['01 Vibe Coding', '02 Vibe Engineering', '03 Agentic Engineering'],
         header_right='Facilitator Guide',
         docprops='Executive Briefing — Facilitator Guide',
     ),

@@ -1,362 +1,442 @@
 # Executive Briefing — Facilitator Guide
 
-**Agentic Engineering for the Culture Amp executive team**
-Three hours · two sections that matter · one app they build themselves
-
-- **Audience:** Culture Amp's executive team. They can already vibe code. Do not teach
-  them what an agent is.
-- **Format:** three hours, door to door. 170 minutes of content, one 10-minute break.
-- **Shape:** one app — **Executive Briefing** — built from an empty folder, then engineered.
-- **Student handout:** `CultureAmp-Executive-Briefing-Student-Handout.docx` (generated
-  from `docs/student-handout.md`). Every prompt lives there. This guide does not repeat
-  them, it tells you what to do while they run.
-- **Reference repo:** [github.com/paulkeen/exec-briefing](https://github.com/paulkeen/exec-briefing). The finished app, the
-  safety net, and the worked example. Not the starting point.
-- **Tooling:** Claude Code only. Codex gets one sentence. This is a deliberate cut — in a
-  three-hour session, showing two toolchains costs more than it teaches, and Culture Amp's
-  own tooling is Claude.
+**Audience** Culture Amp's executive team.
+**Format** Three and a half hours, hands-on, everyone on their own laptop.
+**Slides** [`CA-exec-coding.pptx`](CA-exec-coding.pptx) — 67 slides.
+**Handout** [`student-handout.md`](student-handout.md) — every prompt lives there.
+This guide does not repeat them.
+**Reference repo** this one. Tagged per section (see §2, and do it before the day).
+**Tooling** Claude Code only. No second tool, no comparisons.
 
 ---
 
 ## 1. The idea in one paragraph
 
-Each participant builds one app and builds it three times over. In the first half hour they
-make it work without caring how — the part they can already do, run fast and deliberately
-under-resourced. Then they make the tool that makes it work behave the same way every
-time. Then they stop trusting the agent and start engineering around it: a harness, three
-narrow sub-agents, a team of agents that ships a feature under test-first discipline, and
-two hooks that cannot be talked out of.
+One app, three rungs of a ladder, and the room already half-owns the
+first, more or less. Section 1 still teaches it properly — the loop, what the
+agent actually is, the four moves on the context window — because the room's
+mental model is usually thinner than its confidence. Section 2 makes the agent
+repeatable: a contract it reads every session, a workflow saved as a command,
+context spent on purpose, and one real decision the agent surfaces and a human
+makes. Section 3 is the point of the day: you cannot read every line at agentic
+speed, so you engineer the proof instead — a harness, narrow sub-agents, a
+feature shipped test-first by a team of them, and hooks that make the discipline
+non-optional. The app is Executive Briefing, which matters because its whole job
+is to be trusted: a briefing that invents a competitor is worse than no briefing.
 
-The promise: the app gets built either way, and an executive leaves able to ask their
-teams a better question than "are you using AI?"
+---
 
-## 2. Why this shape, for this audience
+## 2. Do this before the day: cut the two tags
 
-| Section | What they stop doing | What they learn to do | Their relationship to the work |
-|---|---|---|---|
-| **1 · Vibe Coding** (fast pass) | Nothing new. This is the warm-up. | Get a real app standing in one prompt, and read a plan critically. | They run it and react. |
-| **2 · Vibe Engineering** | Re-explaining themselves every session | Configure the tool so the agent behaves the same way every time | They shape the rules it follows. |
-| **3 · Agentic Engineering** | Trusting output by eye | Build the harness, the narrow agents and the gates that prove it | They design the system that produces and checks the work. |
+**This is the one prep task that will hurt if you skip it, and it is not a
+one-liner.** Sections 2 and 3 both start from a tag. That does two jobs: nobody
+is ever stranded on their own half-finished app, and — the part that is easy to
+get wrong — **each tag must not already contain what that section is supposed to
+build.** `main` is the finished app, so a tag cut carelessly from it leaves the
+room re-implementing features that are already there.
 
-The names matter. Vibe coding is *using* the tool. Vibe engineering is *deliberate,
-repeatable* use of it. Agentic engineering is the discipline of building software where
-agents do the work and the engineering goes into making that trustworthy.
+### What each tag must not contain
 
-**Say this in the welcome, because it is why they are in the room:** the part of the job
-that was automated is producing the work. The part that was not is deciding what "right"
-means and proving it. Every move today is a way of writing that judgement down where a
-machine can enforce it.
-
-## 3. The project: Executive Briefing
-
-News on the left, an AI-written briefing on the right. HR tech, AI, future of work and
-market sources, plus keyword alerts on Culture Amp and its competitors.
-
-The domain does the teaching for you:
-
-- **They are the user.** Nobody has to imagine who this is for, and the quality bar is
-  their own.
-- **It has a real cost decision.** A briefing over 160 articles costs money and time. The
-  digest-versus-full-text choice in Section 2 is a genuine trade-off with a dollar figure.
-- **It can be confidently wrong.** A briefing that invents a funding round is exactly the
-  failure that reading harder does not catch. Section 3 has something real to bite on.
-- **It has an honest gap.** Nothing in the app knows what "this week" means. That gap is
-  the best ninety seconds of the afternoon.
-
-### The build arc
-
-- **End of Section 1:** a running app in their own folder. Sources on the left, a streaming
-  briefing on the right, `make dev` works. Ugly is fine.
-- **End of Section 2:** a project contract, a reusable `/add-feature`, alerts as a
-  first-class feature with region and freshness, saved briefings, and a deliberate,
-  costed decision about what the model gets to see.
-- **End of Section 3:** one `make check`, a real suite, a recorded gap, three sub-agents, a
-  feature shipped by an agent team, two guardrail hooks, and CI.
-
-### The stack they will end up with
-
-```
-server/    Express + TypeScript + SQLite (better-sqlite3) + rss-parser + @anthropic-ai/sdk
-web/       React + TypeScript + Vite + Tailwind
-Makefile   make setup | dev | check
-```
-
-They ask for the Makefile in the very first prompt, which is why `make dev` and
-`make check` are true in their repo from the first half hour onwards — the handout and the
-hooks assume both all day.
-
-## 4. Run of day
-
-Times shown from a 09:00 start. The segment lengths are what matter; they sum to 180.
-
-| Time | Segment | Min |
+| Tag | Starts Section | Must NOT contain |
 |---|---|---|
-| 08:45 | Room opens. Setup help for anyone whose toolchain is not ready | — |
-| 09:00 | Welcome and framing | 8 |
-| 09:08 | **Section 1 · Stand it up** — teach 8 / lab 24 | 32 |
-| 09:40 | **Section 2 · Vibe Engineering** — teach 15 / lab 35 / reflect 5 | 55 |
-| 10:35 | Break | 10 |
-| 10:45 | **Section 3 · Agentic Engineering** — teach 18 / lab 40 / reflect 7 | 65 |
-| 11:50 | Showcase and close | 10 |
-| 12:00 | End | |
+| `course/section-2` | 2 | `AGENTS.md`, `CLAUDE.md`, `.claude/`, `server/tests/`, `.github/`, the `check`/`typecheck`/`test` scripts — **and** the alerts feature and the digest cap, because blocks C and D build those |
+| `course/section-3` | 3 | `.claude/agents/`, `.claude/hooks/`, `.claude/settings.json`, `server/tests/`, `.github/`, the `check`/`typecheck`/`test` scripts |
 
-**Protect the labs.** If the room is slow to settle, take it out of the framing, never out
-of Section 3's lab. Section 3 is why they came, even if they think they came for Section 1.
+`course/section-3` keeps `AGENTS.md`, `CLAUDE.md`, `.claude/commands/add-feature.md`,
+the alerts feature and the digest cap. That is exactly the output of Section 2, so
+anyone who fell behind can pick up where the room is.
 
-## 5. Pre-work, and what you owe them
+### The mechanical half
 
-Strict, and chased by name. An exec calendar is the enemy here: send it early and confirm
-individually.
+```bash
+git checkout -b course-prep main
 
-- Send the handout **at least three days ahead** — the `.docx` in `docs/`. Ask for a
-  one-line reply confirming the four version checks pass.
-- Two things they must have that a laptop does not come with: a working `claude` login,
-  and an **Anthropic API key** for the app itself. People conflate the two — say it twice.
-- Have them clone and run the reference repo before the day. Two minutes then, five
-  stressful minutes at 09:35.
-- Ask everyone to bring one company or topic they want on their radar. They seed an alert
-  with it in Section 1, and it is what they will actually demo at the close.
-- **Re-verify the command map in the handout the week of delivery.** Claude Code ships
-  changes most weeks, and a wrong slash command on screen costs more authority than any
-  content gap.
+# --- section 2 starting point ---
+git rm -rq AGENTS.md CLAUDE.md .claude server/tests .github
+# then, by hand:
+#   package.json  — drop the check / typecheck / test scripts and the oxlint dep
+#   Makefile      — drop the check / lint / test / typecheck targets
+git commit -am "course: section 2 starting point"
+```
 
-### Your own smoke test, the day before
+### The half that needs a real code change
+
+Reverting the alerts feature and the digest cap is not a `git rm`. Do it as a
+proper commit, on this branch, before you tag:
+
+**Alerts back to hard-coded.** In `server/src/alerts.ts`, drop the `region` and
+`freshness` parameters from the URL builder. In `server/src/feeds.ts` and
+`server/src/routes/feeds.ts`, remove the add/edit-alert paths. In
+`web/src/components/Sidebar.tsx` and `AdminModal.tsx`, remove the alerts section
+and its editor. Cut `assets/Briefing_Alerts.json` down to two entries and drop
+the `region` and `freshness` keys. Leave the `kind='alerts'` feed row intact —
+that decision is the one Section 2 Block C's prompt asks the agent to
+*discover*, and it is the best moment in that block.
+
+**The digest back to full text.** In `server/src/briefing.ts`, delete
+`dedupeByTitle()` and have `buildDigest()` send full article text with no cap. In
+`server/src/config.ts`, remove `maxContextArticles`. In
+`server/src/routes/briefing.ts`, remove the `cache_control` breakpoint. This is
+what makes Block D's cost comparison real rather than theatre.
+
+```bash
+git commit -am "course: revert alerts and the digest cap for section 2"
+git tag course/section-2
+
+# --- section 3 starting point: replay section 2's output ---
+git checkout main -- AGENTS.md CLAUDE.md .claude/commands/add-feature.md \
+  server/src/alerts.ts server/src/briefing.ts server/src/config.ts \
+  server/src/routes/briefing.ts server/src/routes/feeds.ts server/src/feeds.ts \
+  web/src/components/Sidebar.tsx web/src/components/AdminModal.tsx \
+  assets/Briefing_Alerts.json
+git commit -m "course: section 3 starting point"
+git tag course/section-3
+
+git checkout main
+git push origin course/section-2 course/section-3
+```
+
+Then **verify both tags from a clean clone in a fresh folder**: `make setup`,
+`make dev`, click through the app, and confirm `make check` does *not* exist. A
+tag that does not start is worse than no tag, and a tag that already contains the
+exercise is worse still.
+
+Budget an hour for this, not ten minutes.
+
+---
+
+## 3. Run of session
+
+Times assume a 09:00 start. **Segment lengths are what matter**, not the clock.
+
+| Time | Segment | Minutes |
+|---|---|---|
+| 09:00 | Welcome, Acknowledgement of Country, introductions | 5 |
+| 09:05 | Setup check — one command, every laptop | 5 |
+| 09:10 | **Section 1 · Vibe Coding** | 40 |
+| 09:50 | Reset — everyone onto `course/section-2` | 5 |
+| 09:55 | **Section 2 · Vibe Engineering** | 60 |
+| 10:55 | Break | 10 |
+| 11:05 | **Section 3 · Agentic Engineering** | 70 |
+| 12:15 | Showcase and close | 10 |
+| 12:25 | End | |
+
+**205 minutes — three hours and twenty-five, not three.** The deck now carries
+the full Section 1 teaching set and four extra reference slides in Section 3, so
+say the longer number out loud when you book the room. If you must land on 180,
+the two cheapest cuts are Section 3's lab from 42 minutes to 30, and Section 1's
+lab from 14 to 8 — in that order. Do not cut Section 3's teaching.
+
+There is no agenda slide any more, on purpose: this table is the only place the
+times live, so changing them is a one-line edit here rather than a rebuild.
+
+**Acknowledgement of Country.** The slide carries the general form on purpose.
+Name the Traditional Owners of wherever you are actually delivering, out loud.
+Do not read the slide and leave it at that.
+
+**Introductions.** Ask: *what is the one thing you wish you had known before
+Monday morning?* It takes ninety seconds and it sets up the app.
+
+---
+
+## 4. What each section is for
+
+| Section | They stop | They learn | On the app |
+|---|---|---|---|
+| 1 · Vibe Coding | reaching for the keyboard | the loop, what an agent is, context, plan review, symptom reporting | it runs, on their own machine, mostly |
+| 2 · Vibe Engineering | re-explaining themselves | contracts, commands, deliberate context, arbitrating a real trade-off | alerts become a real feature; the digest cap is chosen, not inherited |
+| 3 · Agentic Engineering | trusting output by eye | harness, narrow sub-agents, agent teams, hooks, evals | hardened: tests, three sub-agents, a feature shipped test-first, hooks, CI |
+
+The transferable content is Section 3. If you are running late, take it out of
+Section 2, never out of Section 3.
+
+---
+
+## 5. Welcome and setup check (10 min)
+
+Slides 1–7. Move fast; these are thirty-second slides. Slide 6, *what you'll walk
+away with*, is the one to linger on — it is the slide that tells an exec why they
+are in the room rather than delegating it.
+
+The one thing to land: **you will not all finish Section 1, and that is the
+design.** Say it before they start, not after they fail. Slide 7 exists for this.
+
+Then the setup check, and mean it:
+
+```bash
+claude --version && node --version && npm --version && git --version
+```
+
+Anyone missing one gets fixed now, or pairs with a neighbour for the whole
+session. Do not let a tooling problem surface at 10:45.
+
+---
+
+## 6. Section 1 · Vibe Coding (40 min), and the reset (5 min)
+
+### Teach (26 min) — slides 8–24
+
+Seventeen slides, about ninety seconds each. The shape: what vibe coding is
+(10), the loop (11), what an agent actually is (12), then the two slides that do
+the most work in the whole section — **one box, two voices** (13) and **context
+engineering** (14). Those two are why an exec stops treating the model as
+magic: the prompt is a stack somebody assembled, and RAG, MCP and memory files
+are all just ways of writing a better system prompt. If you are short on time,
+protect those two and cut *what changed in a year* (23).
+
+Slide 15 is the rule for the section: **resist the keyboard.** Say the second
+half out loud — this is harder for the people in the room who are still good at
+writing code, and that is most of them.
+
+Slides 19 and 20, the cockpit and the fuel gauge, pay back the context stack
+from slide 14: four moves, and a gauge that tells you which one to reach for.
+Land those as a pair.
+
+Slide 24 collects the five rules. Read them; don't explain them again.
+
+### Lab (14 min) — slide 25
+
+Handout, Section 1, blocks A to D.
+
+Block B is deliberately over-ambitious. The agent will not finish a working
+backend and frontend in seven minutes, and you should not pretend otherwise. The
+learning is entirely in the plan review: watch the plan come back, and ask the
+room whether the agent understood that *an alert is just another feed* or whether
+it is about to build a parallel system. Most will get the second answer. That is
+the moment.
+
+Nine minutes in, call block C whether or not anything is broken. Something will
+be. Slide 26 closes the section: nobody is behind, the typing got automated and
+the judgement did not.
+
+### The reset (5 min)
+
+Everyone, together, out loud:
+
+```bash
+cd ~/exec-briefing-course && git checkout course/section-2 && make dev
+```
+
+Wait until the room confirms it runs. Section 2 does not start until it does.
+
+---
+
+## 7. Section 2 · Vibe Engineering (60 min)
+
+### Teach (17 min) — slides 27–39
+
+Slides 31 to 35 are the five moves, about ninety seconds each. Slides 27 to 30
+are thirty seconds each. That leaves four minutes for slide 36, which is where
+they belong.
+
+**Move 1, the contract.** The line that lands: *a contract is a promise, and a
+promise is what you have instead of enforcement.* It sets up Section 3's hook
+slide, which is the same idea with teeth.
+
+**Move 4, worktrees.** Optional if you are behind. Nobody's day is worse for
+skipping it.
+
+**Move 5, MCP.** Keep it concrete and Culture Amp specific: one system this team
+already reads, cited in the briefing alongside the feeds. Then the permissions
+line, because an exec room hears "connect it to everything" and someone in it
+owns that risk.
+
+**Slide 36, the judgement call.** This is the most persuasive thing you will say
+in Section 2. Make the agent produce a per-briefing cost in dollars during the
+lab and read it out. The decision is not interesting in the abstract; it is
+interesting when the difference between two defensible architectures is a number
+on the screen.
+
+One caveat you must say out loud, because it is the same lesson as Section 3:
+**the agent does not reliably know current prices.** Have someone open
+[anthropic.com/pricing](https://www.anthropic.com/pricing) and check the
+per-token rate the agent used before anyone believes the total. A room that
+catches its own agent inventing a price has learned more than a room that got a
+tidy number.
+
+### Lab (38 min) — slide 39
+
+Handout, Section 2, blocks A to D. Nine, seven, fourteen, eight.
+
+Block A's second prompt is the one that teaches. After `/clear`, if the agent
+answers the rule from `AGENTS.md`, the contract is real. If it starts grepping,
+their contract is too vague to be worth reading, and that is a better lesson than
+a contract that happened to work.
+
+Block C is where the time goes and where the time gets lost. Thirty minutes into
+the lab, tell the room to wrap C wherever it is and move to D. D is the block
+they will still be talking about next week; C is just a feature.
+
+### Reflect (5 min)
+
+Two questions, hands up:
+
+1. Who got a cost number they did not expect? What was it?
+2. Whose contract failed the `/clear` test?
+
+The second question is the useful one. Answer it honestly yourself if nobody
+volunteers.
+
+---
+
+## 8. Section 3 · Agentic Engineering (65 min)
+
+### The core idea
+
+Reading harder does not scale. The agent out-types you fifty to one, your
+attention fades by the third diff, and a confident plausible bug reads as
+correct. So you stop being the line reviewer and become the person who designs
+how correctness gets proved. That is the whole section and it is the one thing
+this room can act on with their own teams on Monday.
+
+### Teach (26 min) — slides 42–63
+
+Four moves, plus the trap and the evals slide.
+
+**Slide 49, the tests are the spec.** The prompt is on the slide. Point out that
+the tests are over `server/src/briefing.ts`, which holds the system prompt and
+the digest. In this app the prompt *is* the product, so the tests are the spec in
+the most literal sense.
+
+**Slide 50, the "this week" trap.** Teach this. Do not fix it.
+
+The setup: ask for this week's briefing. It comes back beautifully written. Every
+article it cites is real. Nothing is fabricated. And it is wrong, because nothing
+in the app knows what "this week" means, so a three-week-old unread article is
+sitting in it. Then the point, which is the whole reason this room is in the
+building: **no amount of reading the output would have caught that, and no amount
+of reading the code would have either — but one test would.**
+
+Then say what to do with a gap you are not going to close today: record it as an
+expected-to-fail test with the reason in the comment. A recorded gap survives a
+refactor. A note in your head does not. Section 3's lab closes it.
+
+**Slides 51 to 53, the sub-agents.** The line worth landing: *a reviewer with no
+write access gives more honest reviews.* One with write access fixes things
+quietly instead of reporting them, and you lose the finding.
+
+**Slide 59, exit codes.** This is the slide people thank you for. Unix says 1
+means failure; a policy hook that exits 1 enforces nothing at all. Exit 2 blocks,
+and stderr becomes the reason handed back to the agent. Say the numbers twice.
+
+**Slide 61, evals.** For an exec audience this is the most portable idea in the
+session, because most of what their teams are shipping on models has no correct
+answer. A test asks *is this correct*; an eval asks *is this good enough* and
+answers with a number. Gate on the score dropping, not on perfection.
+
+### Lab (42 min) — slide 64
+
+Handout, Section 3, blocks A to D. Thirteen, nine, fourteen, six.
+
+Block A ends with the trap prompt. Do not let anyone fix it.
+
+Block D's second prompt is the best ninety seconds of the lab: they try to edit
+the briefing prompt without a test and get blocked by their own hook. If a hook
+does not fire, hand them the working version from §11 rather than debugging it in
+front of the room. The lesson is that enforcement beats intention, not that JSON
+is fiddly.
+
+If you are behind: cut block D to four minutes by dropping CI, or cut block C to
+ten by giving them the reviewer's findings yourself. Never cut D entirely.
+
+### Reflect (3 min)
+
+One question: **what is the first thing you would ask your team for on Monday?**
+Take three answers. If nobody says "the harness", say it for them.
+
+---
+
+## 9. Showcase and close (10 min)
+
+Two or three people show one thing, three minutes total. Best material is
+usually somebody's hook message, or a reviewer finding that was actually right.
+
+Then slides 65 to 67. Land the close on slide 66, not 67: this week, ask for the
+harness. This month, one sub-agent and one hook. This quarter, CI, an eval, and a
+named owner. Start where the diffs already make someone nervous.
+
+The last thing to say, and it is on slide 67: the sign-off is still theirs.
+Automate the generation, automate the verification, keep the accountability
+human.
+
+---
+
+## 10. Facilitator checklist
+
+**Three days before**
+
+- Send the handout. Ask for a one-line reply confirming the four version checks.
+- Confirm the two tags exist and each one runs from a clean clone.
+- Re-verify the command map in §"The command map" of the handout against the
+  version of Claude Code you will be using. It changes.
+- Ask everyone to bring one competitor or topic they want tracked.
+
+**The day before**
 
 ```bash
 git clone https://github.com/paulkeen/exec-briefing.git verify && cd verify
 make setup && cp env.example .env      # add a key
-make check                             # must be green, 30 tests
+make check                             # must be green
 make dev                               # confirm the briefing pane streams
+git checkout course/section-2 && make setup && make dev    # and again
+git checkout course/section-3 && make setup && make dev    # and again
 ```
 
-Also confirm the seeded feeds still fetch — a dead source is a distraction on screen.
-`make dev`, wait a minute, and look for red icons in the sidebar.
+**On the morning**
 
-## 6. Welcome and framing (8 min)
+- Slides on the second screen, terminal on the first, font at a size the back row
+  can read.
+- Your own `~/exec-briefing` folder deleted, so Section 1 is real for you too.
+- A phone hotspot, in case the venue blocks feed hosts.
 
-Three things to land, then get out of the way.
+**During every section**
 
-| On screen | The message to land | Min |
-|---|---|---|
-| Welcome | Three hours, one app, two ideas that are new to you. | 1 |
-| What you can already do, and what you can't | Vibe coding is the part they have. The part they don't is proving the output. Ask: *who has read every line an agent wrote for them this month?* | 2 |
-| The ladder | Use it → make it repeatable → make it trustworthy. Their relationship to the work changes at each rung. | 2 |
-| The app | Show the finished reference for sixty seconds. Generate one live briefing. Do not explain the code. | 2 |
-| No one gets stranded | Two folders on the whiteboard. Demo the reset live — break something first. | 1 |
+- Say the section's one rule out loud before the lab, not during it (slides 15,
+  38 and 63).
+- Call time on the lab yourself. Nobody stops on their own.
+- Name the block someone is behind on and point them at the tag. Out loud, so it
+  is normalised rather than a confession.
 
-Write the two folder paths on a whiteboard and leave them there all three hours.
+---
 
-## 7. Section 1 · Stand it up (32 min)
-
-**Start state:** an empty folder. **End state:** a running app they built by prompt.
-
-### Teach (8 min)
-
-Do not teach the loop. Teach the two things they get wrong at speed.
-
-| On screen | The message to land | Min |
-|---|---|---|
-| One prompt, whole app | What you can get for one well-shaped prompt, and why the shape matters: outcome plus constraints, no filenames. | 2 |
-| Plan review, not plan writing | The risk has flipped. The dangerous plan is clean, confident, and aimed at slightly the wrong problem. Two questions: did it understand the goal, and what did it assume that you never said? | 3 |
-| Permissions are a dial | The one place the day touches real risk. `Shift+Tab` cycles the modes. Auto-accept only with a tight scope, never destructive shell in a repo you care about. **Do not cut this.** | 2 |
-| Let's build | One line, then start the timer. | 1 |
-
-### Lab (24 min)
-
-Blocks A, B and C in the handout. Facilitators circulate and resist helping for the first
-three minutes of any block — the struggle is the lesson.
-
-- **Block A (14 min)** is deliberately over-ambitious for the time. Say so out loud. The
-  point is the plan review and the shape of the prompt, not a finished app. Make them read
-  the plan before approving. **Watch for the person who approves in two seconds — that is
-  the habit the whole day is aimed at.**
-- **Block B (6 min)** something will break for a third of the room. Good. The nudge for a
-  hand-debugger is a question, not an instruction: *"what would you type if you couldn't
-  open the file?"*
-- **Block C (4 min)** the presets prompt. Ask two people to read out the four prompts their
-  agent chose. It reveals what the agent assumed about the audience, which is the whole
-  lesson about context.
-
-**Anyone whose app is not running at the 20-minute mark:** send them to the reference,
-warmly and immediately. `cd ~/exec-briefing-reference && make dev`. Say the second
-sentence every time, or the people who reset will quietly conclude they failed: *the
-reference has had more days spent on it than a 24-minute lab produces.*
-
-### Bridge to Section 2
-
-"You have an app. But you re-explained your conventions in every prompt, and every good
-prompt you wrote just died in that chat window. Next we make the agent remember, and make
-your best prompts reusable."
-
-## 8. Section 2 · Vibe Engineering (55 min)
-
-**Start state:** their app (or the reference). **End state:** contract, reusable command,
-alerts as a real feature, saved briefings, and one costed decision.
-
-### Learning goals
-
-- Use `AGENTS.md` as a persistent contract so you stop repeating yourself.
-- Turn a good prompt into a reusable command or skill.
-- Manage context deliberately rather than reactively.
-- Make the agent surface a real engineering decision instead of making it quietly.
-
-### Teach (15 min)
-
-| On screen | The message to land | Min |
-|---|---|---|
-| What vibe engineering is | Deliberate, repeatable use. From "let me re-explain how we do things" to "the contract already tells you". | 2 |
-| Move 1 · the project contract | Highest-leverage move of the section. It is the agent's onboarding doc, read every session. `AGENTS.md` is the cross-tool standard; `CLAUDE.md` imports it. Four things go in it: commands, architecture, decisions with reasons, hard rules. Under sixty lines. | 4 |
-| Move 2 · codify a workflow | Explore → plan → implement → prove → summarise. A prompt stops being something you retype and becomes a versioned asset your whole team inherits. | 3 |
-| Move 3 · manage context on purpose | One task per session. See, load, trim, reset. When answers go vague it is context, not intelligence, nine times in ten. | 2 |
-| Move 4 · the decision the agent must not make alone | The heart of the section. What the model is allowed to see is a cost decision, a latency decision and a quality decision at once. Plan mode is how you force it into the open. | 4 |
-
-**For this audience, land Move 1 as a management idea, not a file format.** A contract is
-how a team's standards survive the person who set them. Ask: *if your best engineer's
-conventions live only in their prompts, what happens when they go on leave?*
-
-### Lab (35 min)
-
-- **Block A — the contract (8 min).** The proof step is the point: `/clear`, then ask the
-  fresh session what the rule is. Read one good contract aloud.
-- **Block B — codify `/add-feature` (7 min).** Note the prompt asks the agent whether the
-  command mechanism has been superseded by skills in the version they are running. Asking
-  the agent about its own currency is a habit worth teaching explicitly.
-- **Block C — two invocations (12 min).** Alerts first; it is load-bearing for Section 3's
-  tests and for the reviewer's brief. If the room is behind, **cut saved briefings, never
-  alerts.**
-- **Block D — the judgement call (8 min).** Plan mode on first. The agent must lay out
-  full-text versus digest versus pre-summarising, with a per-briefing cost. Ask three
-  people what they chose and why. There is no right answer, and that is the point.
-
-**Watch for:** someone approving a plan that quietly sends full article text for 160
-articles. Let it happen, then ask the room what that costs per briefing per exec per day.
-That number is the most persuasive thing you will say all morning.
-
-### Reflect (5 min)
-
-- What did the contract stop you repeating? What else belongs in it?
-- Which of your prompts today deserved to be saved, and was not?
-- You just made a cost-quality trade-off for an AI feature. Who makes that call in your
-  teams today, and do you know what they chose?
-
-### Bridge to Section 3
-
-"The app has features now. Would you send its briefing to the board on Monday? After the
-break we stop hoping. We build the thing that proves it is right, and hand the building to
-a team of agents."
-
-## 9. Section 3 · Agentic Engineering (65 min)
-
-**Start state:** their app with features and no tests. **End state:** one `make check`, a
-real suite, a recorded gap, three sub-agents, a feature shipped by an agent team, two
-hooks, CI.
-
-### The core idea
-
-Sections 1 and 2 made the agent fast and consistent. Neither made its output trustworthy.
-Fast and consistent are properties of your process; trustworthy is a property of the
-artefact. Trust does not come from reading every line — at agentic speed you cannot. It
-comes from engineering: checks the agent must pass, agents whose only job is to check, and
-gates that catch the confident wrong answer before you do.
-
-### Teach (18 min)
-
-| On screen | The message to land | Min |
-|---|---|---|
-| Reading harder doesn't scale | Earns the whole section. The agent out-types you, attention decays, and models fail *confidently* — a wrong briefing looks exactly like a right one. | 3 |
-| Move 1 · the harness | The most important technical slide. The harness is for the agent, not for you: one command, machine-readable, green or red. A harness the agent cannot run is documentation. | 3 |
-| The tests are the spec | Prompts are transient; tests persist. "Show me one failing first" is not ceremony — a test that has never failed is decoration. Introduce the "this week" gap here. | 3 |
-| Move 2 · sub-agents | Three narrow jobs. The **tools** line on each card matters more than the description. A reviewer with write access fixes instead of reporting, and you lose the finding. | 3 |
-| Move 3 · the agent team | You are the tech lead, not the developer. Test-writer → implementer → reviewer → verifier. If it stalls, the fix is a clearer definition of done, not a better prompt. | 3 |
-| Move 4 · make it non-optional | A contract is a promise; a hook is a fact. Pick the cadence first (session, turn, tool call), then the event. **Exit 2 blocks; exit 1 enforces nothing** — this one line saves someone forty minutes. | 2 |
-| Evals · scoring what tests can't | A test asks "is this correct"; an eval asks "is this good enough". You cannot unit-test a briefing's judgement, so you score it against a rubric and gate on the score *dropping*, not on perfection. | 1 |
-
-**The line to leave up during the lab:** *don't read harder — build the proof.*
-
-**For this audience, Move 4 and evals are the two that transfer.** Everything else is
-craft they will delegate. These two are policy: what your organisation makes non-optional,
-and how it knows an AI feature got worse.
-
-### The "this week" trap — teach it, don't fix it
-
-The app has never known what "this week" means. The digest is built from *unread* articles
-with no date window at all, so a three-week-old item lands in a briefing asked for this
-week. The reference repo records this as a deliberately failing test.
-
-The point to land: a test named for a time window that actually asserts something else is
-exactly the confident-looking proof this section warns about. It passed every time. It
-proved nothing. Ninety seconds, then move on — Section 3's Block C turns it green.
-
-### Lab (40 min)
-
-- **Block A — the harness (13 min).** `make check` before tests, because their app almost
-  certainly has no linter and does not typecheck its own tests. Then the briefing tests. Then the
-  trap, ninety seconds, no bug-fixing detour.
-- **Block B — sub-agents (10 min).** Reviewer first; read a good one aloud. Keep pushing on
-  minimum tools. Remind them to restart Claude Code so the agents load.
-- **Block C — the agent team (12 min).** The time-window feature, driven test-first. Set the
-  expectation out loud: the first pass feels slow and is still faster than doing it
-  yourself. They orchestrate and arbitrate; they do not type.
-- **Block D — lock it in (5 min).** Two hooks, then the prove-it prompt that deliberately
-  trips the guardrail, then CI. The prove-it prompt is the best ninety seconds in the
-  block: the exit-code trap stops being a claim and becomes something they watched happen.
-
-If you are over time after the teach, take Block C to eight minutes and accept one
-iteration. Never cut Block D — the hooks are the only part of the day that survives the
-participants' enthusiasm wearing off.
-
-### Reflect (7 min)
-
-- Where did the harness catch something your eye would have missed?
-- Which sub-agent earned its keep, and which was theatre?
-- You now have a briefing tool whose output you cannot fully verify by reading. What would
-  you need to see before you would forward one of these briefings to the board?
-- What is the smallest version of this you could require of one team next week?
-
-## 10. Showcase and close (10 min)
-
-Three volunteers, sixty seconds each: one feature, and one thing the harness or the
-reviewer caught. Pick them during Block D, not on the spot. Ask each to show the alert
-they added from their own pre-work — it lands better than any feature.
-
-Close on the ladder, then on the ask:
-
-> This morning you ran the loop. Then you made it repeatable. Then you built the system
-> that produces the work and proves it. The same shape scales from this to a production
-> service; only the size of the harness changes.
->
-> The mechanical part of engineering has been automated. Deciding what "right" means, and
-> proving it, has not. That is a leadership job now, and it has a technical form: a harness,
-> a reviewer with no write access, and an eval that tells you when something got worse.
-> You have all three on your laptop. Ask one team for theirs.
-
-## 11. Facilitator checklist
-
-### Three days before
-- [ ] Send the student handout `.docx`. Ask for a one-line reply confirming the version checks.
-- [ ] Say twice that they need an **API key** as well as a Claude Code login.
-- [ ] Run the smoke test in section 5 from a clean clone.
-- [ ] Re-verify the handout's command map against the live docs.
-
-### On the morning
-- [ ] Warm up the reference clone on your own machine so the live reset demo cannot fail.
-- [ ] Have the finished app open in a spare window, already refreshed, for the 60-second demo.
-- [ ] Generate one briefing before the room fills, to confirm the key and the network.
-- [ ] Write the two folder paths on the whiteboard.
-
-### During each section
-- [ ] Hold off helping for the first three minutes of any block.
-- [ ] Watch for keyboard-reachers; nudge with a question, not an instruction.
-- [ ] Watch for silent finishers; push them to the stretch prompts before they get bored.
-- [ ] Name the reference as a tool, not a failure, every single time someone uses it.
-- [ ] Check the clock at the two-thirds mark of every lab, not at the end.
-
-## 12. If the room goes wrong
+## 11. If the room goes wrong
 
 | Symptom | Do this |
 |---|---|
-| A third of the room has no running app at 09:35 | Move everyone to the reference now. Section 2 works identically on it, and Sections 2 and 3 are the day. |
-| The network blocks feed fetching | `ALLOW_INSECURE_TLS=true` in `.env` handles a TLS-intercepting proxy. If feeds are blocked outright, share your own `data/briefing.db` — it is gitignored, so bring it on a drive — and have them drop it into their `data/` directory. |
-| Nobody has an API key that works | Run Section 2 and 3 unchanged; every lab except the briefing itself is unaffected. The pane says what is missing. Demo the streaming from your own machine. |
-| Someone is far ahead and bored | The stretch prompts, in order: the eval, the worktree comparison, then MCP. The eval is the one that will change how they think. |
-| Someone is arguing that this is all engineering detail | Agree, then ask what they would accept as evidence that an AI feature their team ships is right. The answer is always a harness and an eval. That is the session. |
+| Feeds do not fetch — corporate TLS proxy | `ALLOW_INSECURE_TLS=true` in `.env`. This exists in the course repo only; a self-built Section 1 app will not have it, so for those, move the person on to the reset early. |
+| Feed hosts blocked outright | Share a pre-populated `data/briefing.db` on a USB drive. Build one the day before. |
+| Someone has no API key | The left-hand side works fully without one; the briefing pane says what is missing. Pair them for the briefing blocks. |
+| `make setup` fails on Node 18 | They ignored the pre-work. Pair them; do not debug node versions in the room. |
+| A hook does not fire, or `settings.json` is malformed | Hand them the working pair below. Twenty seconds, not five minutes. |
+| The agent team stalls in block C | It is almost never the prompt. Ask them to state the definition of done in one sentence, then paste that. |
+| Section 2 overran and it is 10:50 | Cut Section 2's reflect and go straight into 3. Everyone checks out `course/section-3`. |
+| Someone finished everything at 11:20 | Point them at the eval stretch in the handout. It is the best thing in the document. |
+
+**The answer key.** When block D's hooks will not behave, these two files are in
+this repo already and are the fastest way to unblock someone:
+
+- [`.claude/settings.json`](../.claude/settings.json) — the `Stop` and
+  `PreToolUse` wiring.
+- [`.claude/hooks/guard_briefing.mjs`](../.claude/hooks/guard_briefing.mjs) — the
+  guardrail, including the `exit 2` that makes it enforcement and the
+  no-commits-yet case that would otherwise wave every edit through.
+
+The sub-agents and the `/add-feature` command are in
+[`.claude/agents/`](../.claude/agents) and
+[`.claude/commands/`](../.claude/commands) for the same reason. Note there are
+**four** agents in there, not three: `test-writer`, `reviewer` and `verifier` are
+what block B builds, and `briefing-grader` is the finished answer to the eval
+stretch. Don't hand that one out until somebody has tried it.
+
+---
+
+## 12. Lines worth keeping
+
+Not a script. These are the six that do the work.
+
+- Resist the keyboard. Direct the loop; don't type the code.
+- A contract is a promise. A hook is a fact.
+- A test that has never failed is decoration, not proof.
+- A reviewer with no write access gives more honest reviews.
+- Context isn't shared. It is passed, and only what you pass exists.
+- If you cannot test it, score it. If you cannot score it, don't automate it.

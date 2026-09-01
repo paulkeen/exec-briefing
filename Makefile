@@ -1,7 +1,7 @@
 # Executive Briefing — the three commands that matter.
 # `make check` is the harness: it is what the agent runs, and what CI runs.
 
-.PHONY: setup dev check lint test typecheck build docs clean
+.PHONY: setup dev check lint test typecheck build docs deck clean
 
 setup:            ## install dependencies for both workspaces
 	npm install
@@ -25,6 +25,9 @@ build:            ## production build of the UI
 
 docs:             ## render docs/*.md as Culture Amp branded .docx (needs python-docx)
 	python3 scripts/build-docx.py
+
+deck:             ## rebuild docs/CA-exec-coding.pptx (needs python-pptx)
+	python3 scripts/build_deck.py
 
 clean:            ## delete the article cache and build output
 	npm run clean

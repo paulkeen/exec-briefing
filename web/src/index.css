@@ -1,54 +1,54 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------ *
- * Design tokens — Culture Amp.                                        *
+ * Design tokens.                                                      *
  *                                                                     *
- * The accent is Kaizen purple (purple-500 #844587, hover purple-600    *
- * #5f3361) and the light neutrals are the Kaizen greys. Kaizen has no  *
- * dark theme, so the dark values below are derived for this demo, not  *
- * taken from the design system. Light is the default; `.dark` on       *
- * <html> flips them.                                                  *
+ * A warm paper neutral with a single teal accent — calm to read        *
+ * against for long stretches, distinctive without noise. Carried over  *
+ * from the Reader project this app is built on, and kept because the   *
+ * left-hand side is a reading surface first.                           *
  *                                                                     *
- * Kaizen itself is the source of truth in a real Culture Amp app —     *
- * this standalone demo has no @kaizen/design-tokens dependency, so the *
- * values are declared once here and everything else uses the semantic  *
- * names (bg-surface, text-ink, bg-accent, …).                          *
+ * Culture Amp's purple lives in the course documents, not here.        *
+ *                                                                     *
+ * Light is the default; `.dark` on <html> flips them. Everything else  *
+ * uses the semantic names (bg-surface, text-ink, bg-accent, …) rather  *
+ * than these values, so re-theming stays a one-file change.            *
  * ------------------------------------------------------------------ */
 :root {
-  --app: #f4f4f5;
-  --surface: #ffffff;
-  --surface-2: #f9f9f9;
-  --surface-3: #f4f4f5;
-  --border: #eaeaec;
-  --border-strong: #d6d6da;
-  --ink: #1c1c1e;
-  --muted: #57575f;
-  --subtle: #878792;
-  --accent: #844587;
-  --accent-hover: #5f3361;
+  --app: #f6f5f1;
+  --surface: #fdfcfa;
+  --surface-2: #efece5;
+  --surface-3: #e7e3da;
+  --border: #e3ded4;
+  --border-strong: #d3cdbf;
+  --ink: #1a1a17;
+  --muted: #605d55;
+  --subtle: #8f8b80;
+  --accent: #0f766e;
+  --accent-hover: #115e57;
   --accent-fg: #ffffff;
-  --accent-soft: rgba(132, 69, 135, 0.1);
-  --danger: #c93b55;
-  --shadow: rgba(28, 28, 30, 0.08);
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --danger: #b4442c;
+  --shadow: rgba(40, 36, 28, 0.08);
   color-scheme: light;
 }
 
 .dark {
-  --app: #0f0f10;
-  --surface: #171718;
-  --surface-2: #202022;
-  --surface-3: #2a2a2d;
-  --border: #303034;
-  --border-strong: #43434a;
-  --ink: #ededf0;
-  --muted: #a6a6ae;
-  --subtle: #74747e;
-  --accent: #b98cbb;
-  --accent-hover: #d3b4d4;
-  --accent-fg: #1b0d1c;
-  --accent-soft: rgba(185, 140, 187, 0.16);
-  --danger: #e8798d;
-  --shadow: rgba(0, 0, 0, 0.45);
+  --app: #131311;
+  --surface: #1b1a17;
+  --surface-2: #24231f;
+  --surface-3: #2e2c26;
+  --border: #34322c;
+  --border-strong: #45423a;
+  --ink: #ecebe6;
+  --muted: #a5a29a;
+  --subtle: #726f66;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-fg: #08201d;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --danger: #f0876a;
+  --shadow: rgba(0, 0, 0, 0.4);
   color-scheme: dark;
 }
 

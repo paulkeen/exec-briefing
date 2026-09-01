@@ -1,7 +1,7 @@
 # Executive Briefing — project contract
 
 The single contract for this repo. Read it before you change anything. Claude Code
-reads it through `CLAUDE.md`; Codex reads this file directly.
+reads it through `CLAUDE.md`, which is one line: `@AGENTS.md`.
 
 ## What this is
 

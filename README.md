@@ -14,12 +14,18 @@ source, a category, or everything unread — then copy it or save it.
 >
 > - [`docs/student-handout.md`](docs/student-handout.md) — setup, the command map, and
 >   every prompt in the course.
-> - [`docs/facilitator-guide.md`](docs/facilitator-guide.md) — run of day, what to say,
->   what to watch for, and what to do when the room goes wrong.
+> - [`docs/facilitator-guide.md`](docs/facilitator-guide.md) — run of session, what to
+>   say, what to watch for, and what to do when the room goes wrong.
+> - [`docs/CA-exec-coding.pptx`](docs/CA-exec-coding.pptx) — the 48 slides.
 >
-> The markdown is the source of truth. `make docs` renders both as Culture Amp branded
-> Word documents next to it — that is what you send to participants. It needs
-> `python-docx` (`pip install python-docx`); `scripts/build-docx.py` holds the layout.
+> The markdown is the source of truth. `make docs` renders both guides as Culture Amp
+> branded Word documents next to it — that is what you send to participants; it needs
+> `python-docx`, and `scripts/build-docx.py` holds the layout. `make deck` rebuilds the
+> slides from `scripts/build_deck.py`, which holds every word on them; it needs
+> `python-pptx`.
+>
+> Before delivering, read §2 of the facilitator guide and cut the two `course/*` tags.
+> Sections 2 and 3 both start from one, and they do not exist yet.
 
 ---
 
@@ -58,8 +64,8 @@ make build      # production build of the UI
 make clean      # delete the article cache and build output
 ```
 
-`make check` is what the agent runs, what the `Stop` hook enforces, and what CI runs.
-The suite covers the briefing prompt and digest, the alert URL builder, and the shipped
+`make check` is what the agent runs and what the `Stop` hook enforces; CI runs the
+same three steps as `npm run check`. The suite covers the briefing prompt and digest, the alert URL builder, and the shipped
 seed files. One test — the "this week" gap — is deliberately `it.fails`: nothing in this
 app knows what "this week" means, and that gap is recorded rather than hidden.
 
@@ -100,8 +106,9 @@ web/             Vite + React + TypeScript + Tailwind v4
   src/components/BriefingPane.tsx   the right-hand pane
   src/lib/store.ts                  all client state (Zustand)
 assets/          the seeded sources (OPML) and alerts (JSON)
-docs/            the course: facilitator guide + student handout (.md source, .docx output)
-scripts/         build-docx.py — renders the course docs as branded Word files
+docs/            the course: facilitator guide, student handout, and the slides
+scripts/         build-docx.py — the guides as branded Word files
+                 build_deck.py + deck_engine.py — the slides
 .claude/         sub-agents, the /add-feature command, guardrail hooks
 ```
 
