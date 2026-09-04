@@ -34,6 +34,11 @@ __pycache__/
 # Office lock / owner files (Word writes these while a doc is open)
 ~$*
 
+# Worktrees that `claude -w <name>` creates for a parallel agent. Section 3's
+# lab makes several; they are checkouts of this repo, not content for it, and
+# without this a `git add -A` in the main repo would sweep one in whole.
+.claude/worktrees/
+
 # Editor / OS
 .DS_Store
 .idea/

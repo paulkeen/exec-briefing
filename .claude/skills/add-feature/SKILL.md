@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Explore, plan, implement, verify and summarise a feature on Executive Briefing, following AGENTS.md. Use when asked to add or change a feature in this repo.
+description: Explore, plan, implement, verify and summarise a feature on Executive Briefing, following CLAUDE.md. Use when asked to add or change a feature in this repo.
 argument-hint: <what the feature should do, as an outcome>
 disable-model-invocation: true
 ---
@@ -14,7 +14,7 @@ Work it in five steps, in order, and show me each one.
 2. **Plan.** Briefly. Surface any real decision (a trade-off between cost, latency and
    quality; a schema change; anything that alters what the model sees) instead of
    deciding it quietly. If there is such a decision, stop and ask.
-3. **Implement**, following `AGENTS.md`. If the change touches
+3. **Implement**, following `CLAUDE.md`. If the change touches
    `server/src/briefing.ts`, the test comes with it — that is a hard rule, and a hook
    will block you otherwise.
 4. **Prove it.** Run `make check`. Then exercise the actual path: hit the endpoint with

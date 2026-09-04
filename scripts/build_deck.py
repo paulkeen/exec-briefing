@@ -88,13 +88,14 @@ SLIDES: list[dict] = [
                 " each time giving up a different crutch.",
             ),
             5: (
-                "The app works either way. What changes is how much you had to "
-                "trust, and how much you could prove."
+                "Nobody is expected to arrive able to code, and nobody leaves a "
+                "developer. What changes is what you can ask for, and what you "
+                "refuse to take on trust."
             ),
-            7: "IF YOU HAVEN'T CODED IN YEARS",
-            8: "you learn the loop and the tools, and stop being wary of them.",
-            10: "IF YOU STILL CODE WELL",
-            11: "you learn to give up the keyboard and build the harness instead.",
+            7: "BY THE FIRST BREAK",
+            8: "you have a working app you built by describing it. The tool stops being someone else's.",
+            10: "BY THE END",
+            11: "you can tell work worth trusting from work that only looks finished.",
         },
     ),
     dict(  # 4
@@ -317,7 +318,7 @@ SLIDES: list[dict] = [
             7: "Persona, rules, guardrails",
             8: "set once by the builder",
             10: "Memory files",
-            11: "AGENTS.md / CLAUDE.md",
+            11: "CLAUDE.md",
             13: "Retrieved documents",
             14: "= RAG",
             16: "Live tool and server results",
@@ -379,19 +380,19 @@ SLIDES: list[dict] = [
         src=21,
         bg="light",
         text={
-            0: "PLAN REVIEW, NOT PLAN WRITING",
-            1: "The skill that changed most this year.",
+            0: "READ THE INTENT, NOT THE STEPS",
+            1: "The review skill that changed most this year.",
             4: "THEN · 2025",
-            5: "Force a plan. Check the steps — right file, sane order. It often planned clumsily.",
+            5: "You checked the mechanics — right file, sane order. It got those wrong often enough to matter.",
             7: "NOW · 2026",
-            8: "Decomposition is solid. The risk flips: a clean, confident plan for slightly the wrong problem.",
-            10: "So read for intent and scope, not mechanics:",
+            8: "The mechanics are solid. The risk flips: clean, confident work aimed at slightly the wrong problem.",
+            10: "So when it tells you what it is about to do, read for:",
             11: [
                 "Did it understand the real goal, or a plausible lookalike?",
                 "Is it about to touch more than it should?",
                 "What did it assume that you never said?",
             ],
-            12: "Turn it on — Shift+Tab cycles to plan mode, or type /plan",
+            12: "A tidy answer to the wrong question is the dangerous one — and it is free to fix here",
         },
     ),
     dict(  # 18
@@ -441,44 +442,12 @@ SLIDES: list[dict] = [
             21: "every new job",
             22: (
                 "See, load, trim, reset. ",
-                "Every context problem today is one of those four — and there is a "
-                "fifth move, next slide.",
+                "Every context problem today is one of those four. The next slide "
+                "is the gauge that tells you which.",
             ),
         },
     ),
-    dict(  # 20 — plan mode
-        src=22,
-        bg="light",
-        text={
-            0: "PLAN MODE · THE FIFTH MOVE",
-            1: "The four moves manage what it knows. This one manages what it does next.",
-            5: "✕",
-            6: "Straight to work",
-            8: [
-                "“Add a time window to the briefing.”",
-                "It starts editing immediately. Four files",
-                "later you find out it changed what every",
-                "briefing sees, everywhere.",
-            ],
-            9: "You approved a direction you never actually saw.",
-            12: "✓",
-            13: "Plan first, then approve",
-            15: [
-                "“Plan it. Don't write anything yet.”",
-                "It reads, thinks, and comes back with a",
-                "plan — which you can redirect while",
-                "changing your mind is still free.",
-            ],
-            16: (
-                "Shift+Tab until the prompt says plan",
-                ", or ",
-                "/plan “the task”",
-                ". Read it for intent, not mechanics: did it "
-                "understand the goal, and what did it assume that you never said?",
-            ),
-        },
-    ),
-    dict(  # 21
+    dict(  # 20
         src=24,
         bg="light",
         text={
@@ -493,6 +462,35 @@ SLIDES: list[dict] = [
             12: ("→ LOAD ", "more of the right thing"),
             13: ("→ HOLD ", "live here"),
             14: ("→ TRIM ", "then RESET"),
+        },
+    ),
+    dict(  # 21 — /model
+        src=22,
+        bg="light",
+        text={
+            0: "PICK THE MODEL FOR THE JOB",
+            1: "One command, and almost nobody touches it.",
+            5: "✕",
+            6: "Whatever it opened with",
+            8: [
+                "A cheap model on the architecture call.",
+                "The expensive one renaming a variable.",
+                "For an hour, because nobody looked.",
+            ],
+            9: "You pay for that in money, or in a wrong answer you had no reason to doubt.",
+            12: "✓",
+            13: "Match it to the stakes",
+            15: [
+                "Haiku — mechanical work, done cheap.",
+                "Sonnet — the bulk of the building.",
+                "Opus — when the thinking is the job.",
+            ],
+            16: (
+                "/model",
+                " switches mid-session and remembers it next time. ",
+                "/model opusplan",
+                " has the expensive model do the thinking and the cheap one do the typing.",
+            ),
         },
     ),
     dict(  # 22
@@ -677,7 +675,7 @@ SLIDES: list[dict] = [
             ),
             6: "THE MINDSET SHIFT",
             7: ("FROM   ", "“Let me explain how this repo works… again.”"),
-            8: ("TO   ", "“AGENTS.md already told you how this repo works.”"),
+            8: ("TO   ", "“CLAUDE.md already told you how this repo works.”"),
         },
     ),
     dict(  # 31
@@ -703,7 +701,7 @@ SLIDES: list[dict] = [
             16: "5",
             17: (
                 "Make the decision explicit.   ",
-                "Plan mode, so the trade-off lands on you, not in a commit.",
+                "Make it price the options, so the trade-off lands on you, not in a commit.",
             ),
         },
     ),
@@ -712,7 +710,7 @@ SLIDES: list[dict] = [
         bg="light",
         text={
             0: "MOVE 1 · THE PROJECT CONTRACT",
-            1: "AGENTS.md — written once, read every session.",
+            1: "CLAUDE.md — written once, read at the start of every session.",
             4: "WHAT GOES IN IT",
             5: "•  Commands: make dev / make check",
             6: "•  Architecture: where things live",
@@ -727,11 +725,9 @@ SLIDES: list[dict] = [
             16: ("•  It is reviewable", ",", " like any other file"),
             18: (
                 "/init",
-                " drafts a starting point. Keep ",
-                "AGENTS.md",
-                " the source of truth. ",
+                " drafts a starting point from the repo it can already see. ",
                 "CLAUDE.md",
-                " is one line: @AGENTS.md",
+                " is the one file Claude Code reads unasked — so that is where the contract lives.",
             ),
         },
     ),
@@ -949,7 +945,7 @@ SLIDES: list[dict] = [
                 "A project contract",
                 ":",
                 "   ",
-                "AGENTS.md, with CLAUDE.md as a one-line import of it",
+                "CLAUDE.md — checked in, reviewable, read every session",
             ),
             7: "✓",
             8: (
@@ -994,7 +990,7 @@ SLIDES: list[dict] = [
             16: "5",
             17: (
                 "Make the agent surface decisions.   ",
-                "Plan first. You arbitrate; it does not decide quietly.",
+                "It prices the options; you arbitrate. Nothing gets decided quietly.",
             ),
         },
     ),
@@ -1006,7 +1002,7 @@ SLIDES: list[dict] = [
             1: "Five blocks, on the course repo. The tag has the app and none of the discipline.",
             5: "A",
             6: "The contract",
-            7: "Write AGENTS.md. Then /clear, and prove the agent still knows the rules.",
+            7: "Write CLAUDE.md. Then /clear, and prove the agent still knows the rules.",
             8: "8 min",
             11: "B",
             12: "The workflow",
@@ -1018,7 +1014,7 @@ SLIDES: list[dict] = [
             20: "12 min",
             23: "D",
             24: "The judgement call",
-            25: "Plan mode. Make it cost the options, choose one, implement it.",
+            25: "Make it cost the options, then choose one yourself and have it implemented.",
             26: "6 min",
             27: "Then block E, 4 min: connect one MCP server and make the briefing cite it.",
         },
@@ -1316,7 +1312,7 @@ SLIDES: list[dict] = [
             0: "MOVE 4 · MAKE IT NON-OPTIONAL",
             1: "A hook is a script the tool runs automatically at a defined moment. Not a reminder. Enforcement.",
             5: "THE CONTRACT",
-            6: "AGENTS.md",
+            6: "CLAUDE.md",
             7: ("·  ", "Read at the start of a session."),
             8: ("·  ", "Followed while the agent is paying attention."),
             9: ("·  ", "Quietly forgotten as the context fills."),
@@ -1505,11 +1501,11 @@ SLIDES: list[dict] = [
             9: "claude -w alerts-ui",
             10: "›",
             12: "Agent B  ·  its own worktree",
-            13: "claude -w brief-window --bg",
+            13: "claude -w brief-window",
             14: "›",
             16: "YOU",
             17: [
-                "Three green diffs.",
+                "Two green diffs.",
                 "Which one ships?",
                 "That judgement does",
                 "not scale by adding",
@@ -1517,17 +1513,50 @@ SLIDES: list[dict] = [
             ],
             19: (
                 "claude -w <name>",
-                "  — a new branch, in its own folder, with an agent already in it. "
-                "One command, not three.",
+                "  — branch worktree-<name>, its own folder under .claude/worktrees/, "
+                "an agent already in it.",
             ),
             20: (
                 "The harness is what makes this safe. ",
-                "Each worktree has to come back green on its own; three passing "
-                "checks still do not prove the three belong in one repo.",
+                "Each worktree has to come back green on its own; two passing "
+                "checks still do not prove the two belong in one repo.",
             ),
         },
     ),
-    dict(  # 65
+    dict(  # 65 — the worktree workflow, spelled out
+        src=33,
+        bg="light",
+        text={
+            0: "TWO AGENTS, END TO END",
+            1: "Only the first command is Claude's. The rest is plain git.",
+            4: "1",
+            5: (
+                "Start two.   ",
+                "claude -w alerts-ui in one terminal, claude -w brief-window in another.",
+            ),
+            7: "2",
+            8: (
+                "Same brief to both.   ",
+                "One prompt, one definition of done. Then commit inside each worktree.",
+            ),
+            10: "3",
+            11: (
+                "Compare from the main repo.   ",
+                "git diff main worktree-alerts-ui --stat, then the same for the other.",
+            ),
+            13: "4",
+            14: (
+                "Merge the one you pick.   ",
+                "git merge worktree-alerts-ui. There is no Claude merge command.",
+            ),
+            16: "5",
+            17: (
+                "Clean up.   ",
+                "git branch -d, then git worktree remove .claude/worktrees/<name>.",
+            ),
+        },
+    ),
+    dict(  # 66
         src=62,
         bg="light",
         text={
@@ -1551,7 +1580,7 @@ SLIDES: list[dict] = [
             ),
         },
     ),
-    dict(  # 66
+    dict(  # 67
         src=63,
         bg="emphasis",
         text={
@@ -1566,7 +1595,7 @@ SLIDES: list[dict] = [
             8: "It is also how you already run a team you cannot read line by line.",
         },
     ),
-    dict(  # 67
+    dict(  # 68
         src=64,
         bg="light",
         text={
@@ -1591,7 +1620,7 @@ SLIDES: list[dict] = [
             27: "Ahead? Block E: claude -w, two agents, two worktrees, one decision. Behind? Check out the tag.",
         },
     ),
-    dict(  # 68
+    dict(  # 69
         src=65,
         bg="light",
         text={
@@ -1609,7 +1638,7 @@ SLIDES: list[dict] = [
             22: ("Enforce it in the tool.   ", "Hooks and CI, not good intentions."),
         },
     ),
-    dict(  # 69
+    dict(  # 70
         src=66,
         bg="light",
         text={
@@ -1630,7 +1659,7 @@ SLIDES: list[dict] = [
             22: "Start where the diffs already make someone nervous.",
         },
     ),
-    dict(  # 70
+    dict(  # 71
         src=67,
         bg="emphasis",
         text={

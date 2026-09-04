@@ -50,7 +50,7 @@ if (testTouched) process.exit(0);
 
 process.stderr.write(
   `BLOCKED: ${GUARDED} holds the system prompt and the digest — the product.\n` +
-    `AGENTS.md: never change it without adding or updating a test.\n\n` +
+    `CLAUDE.md: never change it without adding or updating a test.\n\n` +
     `Do this instead: change or add the assertion in server/tests/briefing.test.ts\n` +
     `first (run it, watch it fail), then edit ${GUARDED} and make it pass.\n`,
 );

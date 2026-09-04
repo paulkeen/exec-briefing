@@ -107,7 +107,7 @@ is pointed at, and a server that fetches external content can carry a prompt inj
 back to your agent. And every connected server spends context on its tool definitions
 before you type a word — enable what the task needs, not everything you have.
 
-Full detail, decisions and the hard rules: [`AGENTS.md`](AGENTS.md).
+Full detail, decisions and the hard rules: [`CLAUDE.md`](CLAUDE.md).
 
 ## Layout
 

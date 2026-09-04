@@ -43,7 +43,7 @@ Section 1.
 git clone https://github.com/paulkeen/exec-briefing.git ~/exec-briefing-course
 cd ~/exec-briefing-course
 make setup
-cp env.example .env        # add your ANTHROPIC_API_KEY
+cp env.example .env        # add your ANTHROPIC_API_KEY (Paul Keen to provide)
 make dev                   # confirm it runs, then Ctrl-C
 ```
 
@@ -73,39 +73,49 @@ so that Sections 2 and 3 start on identical, working code.
 | Load a specific file into context | `@server/src/briefing.ts` |
 | Summarise away what is stale | `/compact` |
 | Start clean | `/clear` |
-| **Plan before it touches anything** | **`Shift+Tab` to plan mode, or `/plan "…"`** |
+| **Choose the model for the job** | **`/model`** |
+| Make it propose before it acts | `Shift+Tab` to plan mode |
 | Change what it may do unasked | `Shift+Tab` cycles the permission mode, or `/permissions` |
 | Rewind a turn | `Esc Esc` (only from an empty prompt) |
 | Run your own saved workflow | `/add-feature "…"` |
 | Review your own diff | `/code-review`, and `/security-review` |
 | Connect or sign in to a system | `/mcp` |
 | Manage hooks | `/hooks` |
-| A second agent in its own worktree | `claude -w <name>` |
+| A second agent in its own worktree | `claude -w <name>` (branch `worktree-<name>`) |
 | Run one-shot, no conversation | `claude -p "…"` |
 
 Two things that catch people: `Shift+Tab` **cycles**, so it often takes two
 presses to land where you want; and `Esc Esc` only rewinds when the prompt is
 empty.
 
-### Plan mode is the fifth move
+### `/model` — the dial nobody touches
 
-The four moves above manage what the agent *knows*. Plan mode manages what it is
-*allowed to do next*: it reads, thinks and comes back with a plan, and touches
-nothing until you approve. `Shift+Tab` until the prompt says plan, or `/plan`
-with the task.
+Running everything on one model is how you end up paying Opus rates to rename a
+variable, or asking Haiku to choose an architecture. `/model` switches
+mid-session and remembers the choice next time:
 
-Reach for it whenever the work has a decision in it — a schema change, a
-trade-off between cost and quality, anything you would want a colleague to check
-before starting. You are not reading the plan for its mechanics. You are reading
-it for two things:
+| Model | Reach for it when |
+|---|---|
+| **Haiku** | mechanical work — renames, boilerplate, formatting, bulk edits |
+| **Sonnet** | the bulk of the building; this is the sensible default |
+| **Opus** | the thinking *is* the job — architecture, trade-offs, review of someone else's design |
+
+`/model opusplan` is the useful middle: the expensive model does the thinking,
+the cheap one does the typing. `claude --model sonnet` sets it for one session
+from the shell.
+
+### Reading what it proposes
+
+Whatever the agent tells you it is about to do — a plan, a summary, a list of
+files — you are not reading it for mechanics. Those are reliable now. You are
+reading it for two things:
 
 - did it understand the actual goal, or a plausible lookalike?
 - what did it assume that you never said?
 
-A tidy plan aimed at slightly the wrong problem is the dangerous one, and it is
-free to fix at this stage. You will use plan mode deliberately in Section 2,
-Block D — the one place today where the agent must hand you a decision instead
-of quietly making it.
+A tidy answer to slightly the wrong question is the dangerous one, and it is
+free to fix at this stage. `Shift+Tab` cycles into plan mode if you want it to
+stop and propose rather than start.
 
 ---
 
@@ -213,7 +223,7 @@ app but none of the discipline. You are adding the discipline.
 
 > **PROMPT**
 >
-> Create `AGENTS.md` as the single project contract for this app. Include:
+> Create `CLAUDE.md` as the single project contract for this app. Include:
 >
 > - the commands to set up, run and check it, exactly as they work here;
 > - the architecture: which file holds what, in five lines;
@@ -223,9 +233,13 @@ app but none of the discipline. You are adding the discipline.
 > - one hard rule: never change the briefing prompt or the digest without adding
 >   or updating a test for it.
 >
-> Then make `CLAUDE.md` a one-line import of it: `@AGENTS.md`
->
 > Keep it under seventy lines. A contract nobody reads is decoration.
+
+`CLAUDE.md` is the one file Claude Code reads without being asked, which is why
+the contract lives there. (You will see `AGENTS.md` in other repos — it is the
+same idea under a cross-tool name, and Claude Code only picks it up if
+`CLAUDE.md` imports it with a line reading `@AGENTS.md`. One file is simpler;
+use two only if you are running more than one vendor's agent.)
 
 Now prove it works. `/clear` first, so the agent has forgotten everything you
 just told it.
@@ -247,7 +261,7 @@ through files, your contract is too vague to be worth reading.
 >
 > 1. Explore the files this feature touches; report what you found in three lines.
 > 2. Plan it briefly, and surface any real decision instead of deciding it silently.
-> 3. Implement it following `AGENTS.md`.
+> 3. Implement it following `CLAUDE.md`.
 > 4. Prove it works by running the checks and exercising the actual path.
 > 5. Summarise with `git diff --stat`: what you verified, what you left out.
 >
@@ -322,7 +336,7 @@ Add the competitor or topic you brought with you as a second alert.
 
 ### Block D — the judgement call (6 min)
 
-Plan mode on first: `Shift+Tab` until it says plan.
+Make it stop and propose before it builds: `Shift+Tab` until the prompt says plan.
 
 > **PROMPT**
 >
@@ -458,7 +472,7 @@ asked was wrong.
 > blocker, should-fix or nit. It looks for changes to the briefing prompt or
 > digest with no test, anything that lets the model answer without grounding,
 > lost prompt caching, read-state and unread-count mistakes, untrusted HTML
-> rendered unsanitised, and anything that breaks `AGENTS.md`. **It must never
+> rendered unsanitised, and anything that breaks `CLAUDE.md`. **It must never
 > edit a file** — give it the minimum tools to read and search only. Tell me
 > where the file lives.
 
@@ -529,33 +543,89 @@ The harness is what makes this safe, which is why it is here and not in Section 
 One agent you can watch. Three agents you cannot — so each one needs its own
 copy of the repo, and each one has to come back green.
 
-Claude Code creates the worktree for you. You do not need to set one up by hand:
+Claude Code creates the worktree for you, so you never type `git worktree add`.
+What follows is the whole workflow, start to finish. Nothing after step 1 is
+Claude-specific — it is ordinary git, which is exactly the point.
+
+**What `claude -w <name>` actually does.** Three things at once: creates a git
+worktree at `.claude/worktrees/<name>/`, puts it on a new branch called
+`worktree-<name>`, and starts an agent inside it. Two worktrees are two separate
+folders on disk, so two agents can edit "the same" file simultaneously without
+touching each other.
+
+**Step 1 — start both.** Two terminals, both starting from your main repo:
 
 ```bash
-claude -w alerts-ui          # new git worktree + branch, its own agent, this terminal
-claude -w brief-window --bg  # same, but in the background; prints a session id
-claude agents                # what is running, and where
-claude attach <id>           # open a background session here
-claude logs <id>             # what it has been doing
-claude rm <id>               # delete the session, and its worktree when that is safe
+# terminal 1
+cd ~/exec-briefing-course
+claude -w alerts-ui           # → .claude/worktrees/alerts-ui, branch worktree-alerts-ui
+
+# terminal 2
+cd ~/exec-briefing-course
+claude -w brief-window        # → .claude/worktrees/brief-window, branch worktree-brief-window
 ```
 
-`claude -w <name>` is the whole move: a new branch in a new folder, with an agent
-already in it. The old way — `git worktree add ../thing -b thing` and then
-starting an agent inside it — does the same job in three steps instead of one, and
-leaves you to clean up.
+**Step 2 — give both the same brief.** Paste this into each session:
 
-> **PROMPT · run it twice, in two worktrees**
+> **PROMPT · the same words to both agents**
 >
 > Implement this feature: the briefing pane should show which sources an answer
-> was built from, and let me click one to open that article. Follow `AGENTS.md`,
+> was built from, and let me click one to open that article. Follow `CLAUDE.md`,
 > and finish with `make check` green.
 
-Give the same prompt to both. Then, from the main repo:
+**Step 3 — commit inside each worktree.** Do this in both sessions before you go
+anywhere near the merge. Uncommitted work will block the cleanup in step 6, and
+`git diff` cannot see it from the main repo:
 
 ```bash
-git diff main alerts-ui --stat
-git diff main brief-window --stat
+git add -A && git commit -m "sources in the briefing pane"
+```
+
+**Step 4 — compare, from the main repo.** Back in a third terminal, in
+`~/exec-briefing-course` itself:
+
+```bash
+git diff main worktree-alerts-ui --stat
+git diff main worktree-brief-window --stat
+```
+
+Note the branch names: `worktree-` **plus** the name you gave. `git diff main
+alerts-ui` will just tell you there is no such branch.
+
+**Step 5 — merge the one you pick.** There is no Claude command for this. It is
+`git merge`, from the main repo, on the branch you want to keep:
+
+```bash
+git checkout main
+git merge worktree-alerts-ui
+```
+
+If both branches touched the same lines and you merge both, the second merge
+conflicts and you resolve it by hand like any other conflict. Usually you do not
+want both — picking one is the exercise.
+
+**Step 6 — clean up.** Delete the branch you rejected, then remove both
+worktrees:
+
+```bash
+git branch -d worktree-alerts-ui              # already merged, so -d is safe
+git branch -D worktree-brief-window           # not merged, so -D to force
+git worktree remove .claude/worktrees/alerts-ui
+git worktree remove .claude/worktrees/brief-window
+git worktree prune                            # tidy any stale references
+```
+
+`git worktree list` at any point tells you what still exists and where.
+
+**If you want more than two.** Watching two terminals is manageable; four is
+not. `claude --bg "<prompt>"` starts a session in the background and prints an
+id, and then:
+
+```bash
+claude agents        # every session, and what state it is in
+claude attach <id>   # bring a background session into this terminal
+claude logs <id>     # what it has been doing while you weren't looking
+claude rm <id>       # delete the session
 ```
 
 **"Which would you merge, and why?" is the entire exercise.** The code is
@@ -565,10 +635,10 @@ of it is real. Run the reviewer sub-agent over both diffs before you choose — 
 is faster than reading them, and it is more honest than either agent about its
 own work.
 
-The trap: three agents that each pass `make check` can still contradict each
-other. The harness proves each diff is internally sound, not that the three
-belong in the same repo. That judgement is still yours, and it does not scale by
-adding agents.
+The trap: two agents that each pass `make check` can still contradict each
+other. The harness proves each diff is internally sound, not that the two belong
+in the same repo. That judgement is still yours, and it does not scale by adding
+agents.
 
 ### If you are flying further
 
@@ -599,7 +669,7 @@ And five ideas the slides spend real time on, because they are what stop you
 treating the model as magic: the prompt is one box with two voices in it; the
 system prompt is a stack somebody assembled; the agent is a context window plus
 tools plus a loop plus permissions; every context problem is one of four moves —
-see, load, trim, reset; and plan mode is the fifth, for what it does next.
+see, load, trim, reset; and `/model` decides which brain is doing the work.
 
 **Section 2 · making it repeatable.** Write it down once. Save your best prompts
 as skills. Keep a clean desk. Reach real data on purpose. Make the agent surface
@@ -649,5 +719,7 @@ a named owner. Start where the diffs already make someone nervous.
 - Hooks reference — [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
 - Sub-agents — [code.claude.com/docs/en/sub-agents](https://code.claude.com/docs/en/sub-agents)
 - The Agent Skills standard, which is not Claude-specific — [agentskills.io](https://agentskills.io)
-- The finished app, decisions and hard rules — [`AGENTS.md`](../AGENTS.md)
+- Memory and `CLAUDE.md` — [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory)
+- Worktrees — [code.claude.com/docs/en/worktrees](https://code.claude.com/docs/en/worktrees)
+- The finished app, decisions and hard rules — [`CLAUDE.md`](../CLAUDE.md)
 - The two worked skills — [`.claude/skills/`](../.claude/skills)

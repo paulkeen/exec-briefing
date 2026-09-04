@@ -250,7 +250,7 @@ def add_inline(paragraph, text: str, *, base_font=BODY_FONT, base_size=None,
             recurse(label)
             # Only spell the target out for a real web address the reader might
             # type, and only when the label does not already carry it. A relative
-            # path like ../AGENTS.md is a repo link, not something to print.
+            # path like ../CLAUDE.md is a repo link, not something to print.
             bare = re.sub(r'^https?://(www\.)?', '', url).rstrip('/')
             if (url.startswith(('http://', 'https://'))
                     and bare not in label and label not in url):
